@@ -1,0 +1,2119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112c38">
+<title>Curitiba: Uma Cidade Para Todos</title>
+<style>
+:root{--bg:#102630;--panel:#173541;--line:#36525b;--ink:#f7f3e9;--muted:#b5c9c8;--teal:#49b6a4;--orange:#fa8b49;--yellow:#f7cd61;--pink:#e47d99}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#244753;color:var(--ink);border-radius:9px;padding:9px 12px;min-height:38px;font-weight:650;touch-action:manipulation;transition:background .12s,transform .08s}
+button:hover,button:focus-visible{background:#326675;outline:2px solid var(--teal);outline-offset:1px}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.42;cursor:not-allowed;outline:none}
+button.primary{background:var(--teal);color:#102630;border-color:transparent}
+button.primary:hover,button.primary:focus-visible{background:#63ccb9}
+button.orange{background:var(--orange);color:#152b32;border-color:transparent}
+button.orange:hover,button.orange:focus-visible{background:#ffa269}
+button.yellow{background:var(--yellow);color:#152b32;border-color:transparent}
+input,select,textarea{background:#102630;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%;min-width:0}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,60px);line-height:1.02;letter-spacing:-.04em}
+h2{font-size:21px}
+h3{font-size:16px}
+small,.muted{color:var(--muted)}
+.eyebrow{color:var(--yellow);text-transform:uppercase;font-size:11px;letter-spacing:.14em;font-weight:800}
+.hidden{display:none!important}
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#102630;border-bottom:1px solid var(--line);min-width:0}
+.brand{font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.brand small{display:block;font-weight:500;letter-spacing:0}
+.stat{border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+.stat small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat strong{font-size:15px;font-variant-numeric:tabular-nums}
+.top .spacer{flex:1}
+.main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:0}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#91a984}
+#world{width:100%;height:100%;display:block;touch-action:none}
+.side{background:#173541;border-left:1px solid var(--line);padding:13px;overflow:auto;min-height:0}
+.side section{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:11px}
+.side p{font-size:13px;line-height:1.4}
+.side .barline{margin:6px 0}
+.barline{display:grid;grid-template-columns:1fr auto;gap:3px;font-size:12px}
+.barline .track{grid-column:1/-1;height:6px;border-radius:10px;background:#0d222c;overflow:hidden}
+.track i{display:block;height:100%;border-radius:10px;background:var(--teal);transition:width .25s}
+.badge{display:inline-block;padding:3px 7px;border-radius:4px;background:#284d59;font-size:11px;color:var(--yellow);font-weight:800}
+.bottom{display:flex;gap:6px;align-items:center;background:#102630;padding:7px 10px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.bottom button{flex:1;white-space:nowrap}
+.bottom .wide{flex:1.25}
+.mobileOnly{display:none}
+.hud-bar{position:absolute;top:8px;left:8px;right:174px;display:flex;align-items:center;gap:8px;background:#102630e0;border:1px solid #49b6a466;border-radius:12px;padding:7px 10px;box-shadow:0 4px 16px #07161e55;z-index:3;backdrop-filter:blur(3px);max-width:520px}
+.hud-info{flex:1;min-width:0}
+.hud-line1{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.hud-line1 b{font-size:13.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-pill{font-size:10px;font-weight:800;color:#d6f7ef;background:#1b4f53;border:1px solid #49b6a488;border-radius:999px;padding:2px 7px;white-space:nowrap;cursor:pointer;min-height:22px}
+.hud-step{color:var(--yellow);font-weight:650;font-size:12px;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hud-guide{padding:5px 9px;min-height:30px;font-size:11.5px;border-radius:8px;background:#265361;border-color:#49b6a488;white-space:nowrap;flex-shrink:0}
+.stage-details{position:absolute;top:64px;left:8px;width:min(330px,calc(100% - 16px));padding:11px 13px;background:#102630f7;border:1px solid var(--teal);border-radius:12px;color:#e6f2ef;font-size:12px;line-height:1.55;white-space:pre-line;box-shadow:0 12px 30px #0009;z-index:9}
+.mini{position:absolute;right:8px;top:8px;width:154px;background:#102630e0;padding:4px;border-radius:9px;border:1px solid #ffffff2b;cursor:pointer;z-index:3}
+.mini canvas{display:block;width:100%;height:auto;border-radius:5px}
+.mini small{font-size:10px;display:block;text-align:center;color:var(--muted)}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#102630ee;border:1px solid #f7cd6199;border-radius:999px;padding:7px 15px;max-width:86%;text-align:center;font-size:12.5px;font-weight:700;z-index:4;box-shadow:0 4px 14px #0005;cursor:pointer;user-select:none}
+.hint.actionable{background:var(--yellow);color:#102630;border-color:#fff}
+.toast{position:absolute;top:66px;left:50%;transform:translateX(-50%);background:#102630f2;color:var(--yellow);border:1px solid #f7cd6166;padding:7px 14px;border-radius:10px;max-width:84%;text-align:center;pointer-events:none;z-index:6;box-shadow:0 6px 20px #0006;font-size:12.5px;font-weight:650}
+.touch{display:none;position:absolute;inset:auto 12px 12px;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:4}
+.touch>*{pointer-events:auto}
+.joy{width:92px;height:92px;border:2px solid #ffffff55;border-radius:50%;background:#1026306e;position:relative;touch-action:none;opacity:.75;transition:opacity .12s}
+.joy.active{opacity:1;border-color:#49b6a4}
+.knob{position:absolute;width:38px;height:38px;left:25px;top:25px;border-radius:50%;background:#d9f3e9cc;border:2px solid #fff;pointer-events:none}
+.touch button{border-radius:50%;width:58px;height:58px;background:#153845cc;border:2px solid #ffffff77;font-size:17px;font-weight:900;opacity:.82}
+.touch button.ready{background:var(--yellow);color:#102630;border-color:#fff;opacity:1;box-shadow:0 0 18px #f7cd6166}
+.dlg-wrap{position:fixed;inset:0;z-index:35;background:#05141cb8;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(2.5px)}
+.dlg-card{width:min(640px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:#102630fc;border:2px solid var(--teal);border-radius:18px;box-shadow:0 18px 55px #000b;padding:18px;display:flex;flex-direction:column;gap:12px}
+.dlg-head{display:flex;align-items:center;gap:12px}
+.dlg-portrait{width:72px;height:72px;border-radius:14px;border:2px solid #49b6a488;background:#173541;display:block;flex-shrink:0}
+.dlg-meta{flex:1;min-width:0}
+.dlg-scene{color:var(--teal);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.11em;margin-bottom:3px}
+.dlg-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dlg-name{font-weight:900;font-size:18px;color:#fff}
+.dlg-role{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;background:#244753;color:var(--yellow);padding:3px 8px;border-radius:20px}
+.dlg-step{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700}
+.dlg-text{font-size:15px;line-height:1.6;color:#f3f7f6;background:#163340;border:1px solid #355763;border-radius:12px;padding:13px 15px;white-space:pre-line}
+.dlg-choices{display:flex;flex-direction:column;gap:8px}
+.dlg-choices button{text-align:left;background:#1c4755;border:1px solid #49b6a488;padding:11px 14px;font-size:14px;border-radius:11px}
+.dlg-choices button:hover{background:#286173;border-color:var(--yellow)}
+.dlg-choices button.dlg-primary-choice{background:var(--teal);color:#102630;border-color:transparent;font-weight:800}
+.dlg-choices button.dlg-primary-choice:hover{background:#65d1be}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid #2b4a56}
+.dlg-tip{font-size:11.5px;color:var(--muted)}
+.overlay{position:fixed;inset:0;z-index:30;background:#061922c9;display:grid;place-items:center;padding:12px;backdrop-filter:blur(3px)}
+.dialog{width:min(860px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border:1px solid #51717a;background:#173541;border-radius:15px;box-shadow:0 15px 65px #0008;overflow:hidden}
+.dialog header{padding:12px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px;background:#102630}
+.dialog header h2{margin:0;font-size:19px}
+.dialog header button{min-width:38px}
+.dialog .body{padding:15px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.dialog footer{padding:10px 15px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:#102630}
+.dialog p{line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px}
+.tile{background:#102a35;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.tile p{font-size:13px;margin:5px 0 9px}
+.tile button{width:100%}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row>*{min-width:0}
+.money{color:var(--yellow);font-weight:800}
+.notice{border-left:3px solid var(--orange);padding:9px 12px;background:#203e49;border-radius:5px;font-size:13px;margin:10px 0;line-height:1.5}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted)}
+.mapbig{width:auto;max-width:100%;height:auto;display:block;margin:auto;max-height:48dvh;object-fit:contain;background:#0d2630;border-radius:8px;touch-action:none;cursor:crosshair}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;margin:8px 0}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px}
+.titleScreen{position:fixed;inset:0;z-index:25;overflow:auto;background:radial-gradient(ellipse at 78% 30%,#225562 0,#102630 55%);display:grid;place-items:center;padding:24px}
+.landing{width:min(1000px,100%);display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.landing p{max-width:495px;line-height:1.55}
+.landing .actions{display:grid;gap:8px;max-width:430px}
+.cover{width:100%;border-radius:20px;border:1px solid #ffffff2a;box-shadow:0 20px 60px #0005}
+.difficulty{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0;max-width:430px}
+.difficulty button{flex:1}
+.difficulty button.active{background:var(--yellow);color:#132b35;border-color:transparent}
+.credits-pill{margin-top:14px;padding:10px 12px;border-radius:10px;background:#173541cc;border:1px solid #49b6a444;max-width:480px;font-size:12.5px;line-height:1.45}
+.credits-pill b{color:var(--yellow);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.keyboard{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;background:#31515c;border-radius:20px;padding:4px 8px;margin:2px;font-size:12px}
+.quote{font-size:19px;color:var(--yellow);font-weight:750;line-height:1.4}
+.photo{display:block;width:100%;max-width:360px;border-radius:8px}
+.progress{display:flex;gap:4px;margin:8px 0}
+.progress i{height:5px;flex:1;background:#36525b;border-radius:4px}
+.progress i.on{background:var(--teal)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigNumber{font-size:26px;font-weight:900;color:var(--yellow)}
+.resultcanvas{width:100%;display:block;border-radius:8px}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.hub-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;text-align:left;background:#102a35;border:1px solid #3c5f6b;border-radius:11px}
+.hub-btn b{font-size:14px;color:#fff}
+.hub-btn small{font-size:11.5px;font-weight:500;color:var(--muted)}
+@media(pointer:coarse){.touch{display:flex}.hint{bottom:104px}.keyboard{display:none}.desktopOnly{display:none!important}.mobileOnly{display:inline-flex!important;align-items:center;justify-content:center}}
+@media(max-width:920px),(max-height:540px){
+.main{grid-template-columns:1fr}.side{display:none}.mini{display:none}
+.hud-bar{right:8px;max-width:560px}
+.desktopOnly{display:none!important}
+.mobileOnly{display:inline-flex!important;align-items:center;justify-content:center}
+}
+@media(max-width:780px){
+.top{gap:8px;padding:6px 10px}
+.brand{font-size:13px}.brand small{display:none}
+.stat{padding-left:8px}.stat strong{font-size:13.5px}.stat small{font-size:9px}
+.top .hideSmall{display:none}
+.hud-bar{max-width:none;padding:6px 9px}
+.hud-line1 b{font-size:13px}
+.hud-step{font-size:11.5px}
+.bottom{gap:5px;padding:6px 7px max(6px,env(safe-area-inset-bottom))}
+.bottom button{font-size:12px;padding:7px 6px;min-height:38px;overflow:hidden;text-overflow:ellipsis}
+.landing{grid-template-columns:1fr;gap:15px}
+.cover{max-height:210px;object-fit:cover}
+.titleScreen{padding:15px}
+.dialog .body{padding:12px}.dialog header{padding:9px 12px}.dialog footer{padding:9px 12px}
+.split{grid-template-columns:1fr;gap:8px}
+.dialog header h2{font-size:17px}
+.dlg-card{padding:13px;gap:10px}
+.dlg-portrait{width:58px;height:58px}
+.dlg-name{font-size:16px}
+.dlg-text{font-size:13.5px;padding:11px 12px}
+.toast{top:62px;font-size:12px;padding:6px 11px}
+}
+@media(max-height:520px){
+.top{padding:3px 10px;gap:8px}
+.brand{font-size:12px}.brand small{display:none}
+.stat{padding-left:8px}.stat small{font-size:8.5px}.stat strong{font-size:12.5px}
+.hud-bar{top:6px;left:8px;right:8px;max-width:600px;padding:4px 8px;gap:6px;border-radius:10px}
+.hud-info{display:flex;align-items:center;gap:7px;min-width:0}
+.hud-line1{flex-shrink:0}
+.hud-line1 b{font-size:12px}
+.hud-pill{font-size:9.5px;padding:1px 6px;min-height:20px}
+.hud-step{margin-top:0;font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.hud-guide{min-height:26px;padding:3px 8px;font-size:11px}
+.stage-details{top:44px;font-size:11.5px;padding:9px 11px}
+.toast{top:44px;font-size:11.5px;padding:5px 11px}
+.bottom{padding:4px 8px max(4px,env(safe-area-inset-bottom));gap:5px}
+.bottom button{min-height:32px;padding:4px 8px;font-size:11.5px}
+.touch{bottom:6px;inset:auto 10px 6px}
+.joy{width:70px;height:70px}.knob{left:18px;top:18px;width:30px;height:30px}
+.touch button{width:48px;height:48px;font-size:15px}
+.hint{bottom:9px;padding:5px 12px;font-size:11.5px;max-width:56%}
+.landing{grid-template-columns:1fr 1fr;gap:14px}.cover{max-height:210px}
+.titleScreen{padding:12px}
+.dlg-card{padding:11px;gap:8px}.dlg-portrait{width:50px;height:50px}.dlg-text{font-size:13px;padding:9px 11px}
+}
+</style>
+</head>
+<body>
+<div id="app" class="app hidden">
+  <div class="top">
+    <div class="brand">CURITIBA <small>Uma cidade para todos</small></div>
+    <div class="stat"><small id="cashLabel">Orçamento</small><strong id="cash">—</strong></div>
+    <div class="stat"><small id="clockLabel">Gestão</small><strong id="clock">—</strong></div>
+    <div class="stat hideSmall"><small>Igualdade</small><strong id="eq">—</strong></div>
+    <div class="stat hideSmall"><small>Satisfação</small><strong id="sat">—</strong></div>
+    <div class="spacer"></div>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="world" aria-label="Mapa da cidade"></canvas>
+      <div class="hud-bar">
+        <div class="hud-info">
+          <div class="hud-line1">
+            <b id="districtName"></b>
+            <button id="stageChip" class="hud-pill" type="button" aria-expanded="false">Etapa 1/3 ▾</button>
+          </div>
+          <div id="stageStep" class="hud-step"></div>
+        </div>
+        <button id="guideBtn" class="hud-guide">⌖ Guiar</button>
+      </div>
+      <div id="stageDetails" class="stage-details hidden" aria-live="polite"></div>
+      <div class="mini" id="miniBtn" role="button" tabindex="0">
+        <canvas id="mini" width="224" height="112"></canvas>
+        <small>Mapa e GPS · M</small>
+      </div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="hint" class="hint hidden"></div>
+      <div id="dialogueWrap" class="dlg-wrap hidden" role="dialog" aria-modal="true">
+        <div class="dlg-card">
+          <div class="dlg-head">
+            <canvas id="dlgPortrait" class="dlg-portrait" width="96" height="96"></canvas>
+            <div class="dlg-meta">
+              <div id="dlgScene" class="dlg-scene"></div>
+              <div class="dlg-title-row">
+                <span id="dlgName" class="dlg-name"></span>
+                <span id="dlgRole" class="dlg-role"></span>
+                <span id="dlgStep" class="dlg-step"></span>
+              </div>
+            </div>
+          </div>
+          <div id="dlgText" class="dlg-text" aria-live="polite"></div>
+          <div id="dlgChoices" class="dlg-choices"></div>
+          <div class="dlg-foot">
+            <span id="dlgTip" class="dlg-tip">O relógio da cidade fica pausado durante esta conversa.</span>
+            <div class="row">
+              <button id="dlgLater" class="hidden" style="min-height:34px;padding:6px 11px;font-size:12px">Conversar depois</button>
+              <button id="dlgNext" class="primary" style="min-height:34px;padding:6px 15px;font-size:13px">Continuar ▸</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="touch">
+        <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+        <button id="touchE" aria-label="Interagir">E</button>
+      </div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+  <div class="bottom">
+    <button id="missionBtn" class="wide">◆ Missões</button>
+    <button id="buildBtn" class="primary">＋ Investir</button>
+    <button id="mapBtn">⌖ Mapa</button>
+    <button id="assistBtn">▷ GPS</button>
+    <button id="statsBtn" class="desktopOnly">▥ Indicadores</button>
+    <button id="journalBtn" class="desktopOnly">✎ Diário</button>
+    <button id="eventBtn" class="desktopOnly">⚑ Eventos</button>
+    <button id="interactBtn" class="desktopOnly">E Interagir</button>
+    <button id="moreBtn" class="mobileOnly">⊞ Mais</button>
+  </div>
+</div>
+
+<div id="start" class="titleScreen">
+  <div class="landing">
+    <div>
+      <div class="eyebrow">Mostra artístico-geográfica · 1ª série</div>
+      <h1>CURITIBA<span style="color:var(--teal)">.</span><br>Uma cidade<br>para todos</h1>
+      <p class="quote">Transformar a cidade é transformar vidas.</p>
+      <p>Viva o prólogo de dois estudantes em bairros diferentes, visite pontos turísticos de Curitiba, escute moradores e governe a cidade com justiça territorial.</p>
+      <div class="difficulty" id="diffButtons">
+        <button data-diff="easy">Acessível</button>
+        <button data-diff="normal" class="active">Normal</button>
+        <button data-diff="hard">Desafio</button>
+      </div>
+      <div class="actions">
+        <button class="primary" id="newBtn">Iniciar nova partida</button>
+        <button id="resumeBtn">Continuar partida</button>
+        <div class="row">
+          <button id="creditsBtn" style="flex:1">Créditos e controles</button>
+          <button id="settingsStart" style="flex:1">Configurações</button>
+        </div>
+      </div>
+      <div class="credits-pill">
+        <b>Autores do projeto</b>
+        Álvaro Balles N3 · Arthur Hertzel N6 · Gustavo Schlepa N14 · Sofia Ayumi N30
+      </div>
+      <p class="muted" style="font-size:11.5px;margin-top:10px">Mapa esquemático e dados fictícios criados para fins educativos.</p>
+    </div>
+    <canvas class="cover" id="cover" width="600" height="700"></canvas>
+  </div>
+</div>
+
+<div id="overlay" class="overlay hidden">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header>
+      <h2 id="modalTitle"></h2>
+      <button id="closeModal" aria-label="Fechar">✕</button>
+    </header>
+    <div id="modalBody" class="body"></div>
+    <footer id="modalFooter"></footer>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id),
+clamp=(n,a=0,b=100)=>Math.max(a,Math.min(b,n)),
+avg=a=>a.reduce((s,x)=>s+x,0)/Math.max(1,a.length),
+dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+fmt=n=>Math.round(n).toLocaleString('pt-BR'),
+money=n=>'R$ '+fmt(n),
+esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+rng=(a,b)=>a+Math.random()*(b-a),
+pick=a=>a[Math.floor(Math.random()*a.length)],
+W=2560,H=1280,D=640,G=160,STEP=25,SAVE='curitiba-todos-v5',SET='curitiba-config-v5',
+CREDITS_LINE='Álvaro Balles N3 · Arthur Hertzel N6 · Gustavo Schlepa N14 · Sofia Ayumi N30';
+
+const metrics=['mob','edu','health','home','jobs','culture','water','leisure','access'];
+const labels={mob:'Mobilidade',edu:'Educação',health:'Saúde',home:'Moradia digna',jobs:'Empregabilidade',culture:'Cultura e identidade',water:'Saneamento',leisure:'Lazer',access:'Acessibilidade',sat:'Satisfação popular',eq:'Igualdade social',ineq:'Desigualdade urbana',risk:'Risco de gentrificação'};
+const basic=['mob','edu','health','home','water','access'];
+const defs=[
+  ['Santa Felicidade',71,3200,720,'#c8d2a1','Bairro tradicional marcado pela imigração italiana, gastronomia e forte memória comunitária, mas com trânsito pesado nos horários de pico.'],
+  ['Centro',79,3900,1050,'#c4c6b2','Concentra empregos, hospitais, escolas e terminais de ônibus, recebendo milhares de trabalhadores e estudantes todos os dias.'],
+  ['Batel',86,5900,1550,'#b9d0c7','Região altamente equipada, com praças cuidadas, calçadas acessíveis e serviços próximos, mas com aluguéis inacessíveis para boa parte da população.'],
+  ['Boqueirão',62,2900,680,'#d7c8a6','Bairro populoso com comércio forte e eixo de transporte coletivo essencial para ligar a zona sul ao Centro.'],
+  ['Cidade Industrial de Curitiba',55,2600,600,'#b9c6a7','Maior polo industrial da cidade: gera milhares de empregos, mas precisa de mais moradia, saúde e transporte integrado.'],
+  ['Rebouças',65,3000,820,'#cfc2b3','Antiga área industrial em rápida valorização urbana; cada nova obra ali pede proteção para evitar a expulsão de antigos moradores.'],
+  ['Tatuquara',43,2100,510,'#c7d3ae','Região jovem em rápido crescimento populacional no sul de Curitiba, com urgência por escolas, saúde, transporte e drenagem.'],
+  ['Sítio Cercado',49,2300,570,'#d6cfae','Bairro muito populoso, rico em cultura jovem e trabalho, mas distante dos equipamentos concentrados no Centro.']
+];
+
+const landmarks=[
+  {
+    i:0,id:'portal',name:'Portal de Santa Felicidade',short:'PORTAL ITALIANO',kind:'Patrimônio e Imigração',
+    guide:'O Portal de Santa Felicidade celebra a chegada dos imigrantes italianos em 1878 e a formação cultural de Curitiba.',
+    geo:'Na geografia urbana, pontos históricos mostram como diferentes povos constroem a identidade dos bairros. Preservar memória e cultura também é direito à cidade!',
+    question:'Por que valorizar o patrimônio cultural de um bairro importa para o planejamento urbano?',
+    options:[
+      {label:'Porque fortalece o pertencimento e a identidade da comunidade',good:true,reply:'Exato! Quando moradores se reconhecem no lugar onde vivem, o bairro mantém sua história viva mesmo enquanto se moderniza.'},
+      {label:'Apenas para atrair turistas e subir o preço dos terrenos',good:false,reply:'Cuidado! Quando um ponto turístico serve só para encarecer o bairro, moradores antigos podem acabar expulsos pela gentrificação.'}
+    ]
+  },
+  {
+    i:1,id:'tiradentes',name:'Praça Tiradentes e Catedral',short:'CATEDRAL · MARCO 0',kind:'Centro Histórico',
+    guide:'Aqui fica o Marco Zero de Curitiba, onde a cidade começou a crescer ao redor da Catedral e do comércio central.',
+    geo:'Observe um ponto clássico da Geografia: o Centro concentra muitos empregos, hospitais e escolas. Isso faz moradores da periferia gastarem horas em deslocamentos diários.',
+    question:'Como a prefeitura reduz essa sobrecarga concentrada no Centro?',
+    options:[
+      {label:'Levando escolas, saúde e empregos também para os bairros distantes',good:true,reply:'Perfeito! Descentralizar serviços aproxima os direitos das pessoas e diminui o tempo perdido no trânsito.'},
+      {label:'Construindo ainda mais serviços apenas no Centro',good:false,reply:'Se tudo ficar no Centro, a segregação aumenta e quem mora longe continua sofrendo com viagens exaustivas.'}
+    ]
+  },
+  {
+    i:2,id:'japao',name:'Praça do Japão',short:'PRAÇA DO JAPÃO',kind:'Paisagem e Planejamento',
+    guide:'Com seu portal Torii, lagos e cerejeiras, a Praça do Japão homenageia a imigração japonesa e o paisagismo planejado no Batel.',
+    geo:'Áreas verdes bem cuidadas melhoram a saúde e o lazer — mas o Batel já tem alta cobertura de serviços e aluguéis muito altos. O desafio é garantir praças de qualidade em toda a cidade!',
+    question:'O que a comparação entre Batel e Tatuquara revela na Geografia?',
+    options:[
+      {label:'Desigualdade socioespacial no acesso à infraestrutura urbana',good:true,reply:'Isso mesmo! Nem todos os territórios recebem o mesmo investimento histórico, e cabe ao poder público corrigir esse desequilíbrio.'},
+      {label:'Que alguns bairros simplesmente não precisam de praças',good:false,reply:'Lazer e áreas verdes são direitos de todos os moradores, em qualquer região da cidade.'}
+    ]
+  },
+  {
+    i:3,id:'nautico',name:'Parque Náutico e Eixo Boqueirão',short:'PARQUE NÁUTICO',kind:'Mobilidade e Águas',
+    guide:'O Boqueirão liga a zona sul ao Centro pelo corredor do ligeirão e abriga áreas verdes essenciais junto à bacia do Rio Iguaçu.',
+    geo:'Em Curitiba, parques lineares não servem só para passeio: eles funcionam como esponjas naturais que ajudam a evitar enchentes quando chove forte!',
+    question:'Qual é a vantagem de unir parques urbanos com drenagem e transporte coletivo?',
+    options:[
+      {label:'Previne enchentes, melhora o lazer e agiliza a vida de quem depende do ônibus',good:true,reply:'Acertou em cheio! Planejamento urbano integrado resolve vários problemas ao mesmo tempo.'},
+      {label:'Nenhuma, parques só ocupam espaço que poderia ser estacionamento',good:false,reply:'Sem áreas permeáveis, a água da chuva não infiltra e os alagamentos atingem casas e vias inteiras.'}
+    ]
+  },
+  {
+    i:4,id:'tropeiros',name:'Parque dos Tropeiros e Polo CIC',short:'POLO CIC',kind:'Industrialização',
+    guide:'A Cidade Industrial de Curitiba (CIC), criada nos anos 1970, transformou a economia da cidade e atraiu milhares de famílias trabalhadoras.',
+    geo:'A industrialização acelerou a urbanização brasileira: onde surgem fábricas, cresce rápido a demanda por moradia digna, transporte, escolas e saneamento.',
+    question:'Quando uma nova indústria chega a um bairro, o que a prefeitura precisa fazer junto?',
+    options:[
+      {label:'Planejar moradia, ônibus, escolas e água para receber os trabalhadores',good:true,reply:'Exatamente! Crescimento industrial sem infraestrutura urbana gera sobrecarga nos serviços e piora a qualidade de vida.'},
+      {label:'Deixar o bairro crescer sem planejamento e ver no que dá',good:false,reply:'Crescer sem planejamento cria gargalos de trânsito, falta de vagas em escolas e ocupações sem saneamento.'}
+    ]
+  },
+  {
+    i:5,id:'botanico',name:'Jardim Botânico de Curitiba',short:'JARDIM BOTÂNICO',kind:'Cartão-Postal',
+    guide:'A famosa estufa de vidro em estilo art nouveau é o maior cartão-postal de Curitiba, admirado por visitantes do mundo inteiro.',
+    geo:'Cartões-postais são lindos, mas a Geografia crítica pergunta: a "cidade-modelo" das fotos chega com a mesma qualidade para todos os bairros? E quando a região ao redor se valoriza, as famílias conseguem continuar pagando o aluguel?',
+    question:'Como evitar que a valorização perto de grandes pontos turísticos expulse moradores antigos?',
+    options:[
+      {label:'Combinar obras com habitação popular, aluguel social e conselhos locais',good:true,reply:'Mandou bem! Revitalizar sem expulsar é a chave para combater a gentrificação.'},
+      {label:'Aumentar o aluguel e deixar apenas quem tem renda alta morar perto',good:false,reply:'Isso é exatamente o processo de gentrificação, que aprofunda a segregação socioespacial.'}
+    ]
+  },
+  {
+    i:6,id:'cidadania',name:'Rua da Cidadania do Tatuquara',short:'RUA CIDADANIA',kind:'Descentralização',
+    guide:'A Rua da Cidadania leva atendimento público, esportes, cultura e serviços para perto de quem mora no extremo sul de Curitiba.',
+    geo:'No Tatuquara, o crescimento populacional foi muito rápido. Aproximar escolas, postos de saúde e espaços públicos evita que os moradores precisem atravessar a cidade inteira para resolver a vida.',
+    question:'Qual é o efeito mais direto de investir em serviços públicos na periferia?',
+    options:[
+      {label:'Reduz a desigualdade territorial e devolve tempo e dignidade às famílias',good:true,reply:'Perfeito! Quando os direitos chegam perto de casa, toda a cidade fica mais equilibrada e humana.'},
+      {label:'Não muda nada porque as pessoas preferem ir ao Centro',good:false,reply:'A maioria das pessoas só vai ao Centro por falta de opções perto de casa.'}
+    ]
+  },
+  {
+    i:7,id:'juventude',name:'Praça da Juventude e Palco Cultural',short:'ARTE E JUVENTUDE',kind:'Cultura Periférica',
+    guide:'No Sítio Cercado, jovens transformam praças em palcos vivos de rap, slam, funk, grafite e fotografia comunitária.',
+    geo:'A cultura urbana é uma ferramenta geográfica poderosa: através das letras e murais, os moradores contam a realidade do seu território e reivindicam o direito à cidade.',
+    question:'O que as expressões artísticas de bairro ensinam sobre o espaço urbano?',
+    options:[
+      {label:'Mostram vivências reais, memória, pertencimento e desafios do território',good:true,reply:'Isso aí! Ouvir a arte das ruas é uma forma essencial de entender a cidade que temos e imaginar a cidade que queremos.'},
+      {label:'Não têm relação nenhuma com Geografia',good:false,reply:'A Geografia estuda justamente o espaço vivido pelas pessoas — e a cultura é a voz desse espaço.'}
+    ]
+  }
+];
+
+const chapters=[
+  ['A cidade que temos','Investigue como diferentes bairros vivem Curitiba ouvindo moradores e conhecendo o território.'],
+  ['Uma cidade em crescimento','Indústrias e novos moradores chegam rápido: planeje a expansão sem deixar ninguém para trás.'],
+  ['Territórios desiguais','Leve serviços públicos para os bairros menos atendidos e reduza a distância entre territórios.'],
+  ['Progresso para quem?','Valorizar sem expulsar: proteja o aluguel e a permanência das famílias contra a gentrificação.'],
+  ['A cidade que queremos','Celebre a arte local com um festival comunitário e registre a memória da cidade.']
+];
+
+const projects=[
+  ['school','Escola municipal','edu',39000,700,{edu:26,access:4},'Educação perto de casa'],
+  ['clinic','Unidade de saúde','health',34000,650,{health:25,access:4},'Atenção primária'],
+  ['hospital','Hospital regional','health',77000,1500,{health:39,access:7},'Atendimento de maior complexidade'],
+  ['bus','Linha de ônibus','mob',36000,850,{mob:26,jobs:8,access:5},'Conecta moradia e trabalho'],
+  ['tube','Estação-tubo','mob',21000,350,{mob:18,access:9},'Embarque acessível'],
+  ['road','Ruas e calçadas','access',29000,380,{access:27,mob:12,leisure:4},'Rampas, travessias e pavimento'],
+  ['housing','Habitação popular','home',46000,650,{home:28,access:4},'Moradia segura e permanência'],
+  ['water','Saneamento básico','water',35000,650,{water:30,health:8},'Água, esgoto e drenagem'],
+  ['park','Parque de bairro','leisure',28000,450,{leisure:29,culture:6,health:3},'Convivência e áreas verdes'],
+  ['culture','Centro cultural','culture',26000,400,{culture:27,leisure:9},'Arte, memória e pertencimento'],
+  ['jobs','Programa de empregos','jobs',27000,350,{jobs:27,edu:5},'Qualificação e economia local'],
+  ['rent','Aluguel social','home',27000,750,{home:14},'Subsídio e proteção habitacional'],
+  ['council','Conselho comunitário','culture',12000,200,{culture:10,access:7,home:5},'Participação e proteção local'],
+  ['integrated','Plano territorial integrado','all',69000,900,{mob:14,edu:14,health:14,home:14,jobs:14,culture:14,water:14,leisure:14,access:14},'Rede articulada de serviços e inclusão'],
+  ['festival','Festival comunitário','culture',18000,0,{culture:22,leisure:13,jobs:4},'Rap, funk, slam, grafite e fotografia']
+].map(([id,name,key,cost,maint,impact,description])=>({id,name,key,cost,maint,impact,description}));
+const project=id=>projects.find(p=>p.id===id);
+
+const art=[
+  ['Mural','A rua tem memória. A cidade tem voz.'],
+  ['Slam','Se o caminho é longo, o direito não pode ser distante. / Que a ponte seja encontro, e não fronteira.'],
+  ['Rap','Da janela do busão vejo o mapa mudar, / escola, posto e praça têm que se aproximar. / Nosso chão tem história, não é só preço de aluguel, / cidade é de quem vive sob o mesmo céu.'],
+  ['Funk','Bate o grave na praça, vem dançar sem excluir, / cada canto tem história, todo mundo pode ir.'],
+  ['Grafite','Morar é pertencer — não deixe o bairro esquecer.'],
+  ['Poesia','Entre araucárias, estufas e calçadas, cabem sonhos de todos os tamanhos.']
+];
+
+const events=[
+  ['flood','Enchente','Chuvas fortes sobrecarregaram a drenagem e alagaram ruas do bairro.','water',-10,[['Mutirão e drenagem',18000,{water:15,health:4}],['Abrigo temporário',9000,{home:6,health:5}]]],
+  ['strike','Greve de transporte','Trabalhadores reivindicam melhores condições e parte da frota parou.','mob',-10,[['Negociar e garantir frota',19000,{mob:16,jobs:3}],['Operação emergencial',11000,{mob:10}]]],
+  ['spec','Especulação imobiliária','Incorporadoras anteciparam a valorização do bairro e os aluguéis dispararam.','home',-5,[['Proteção do aluguel',21000,{home:12},25],['Conselho de moradores',9000,{culture:7},13]]],
+  ['housing','Crise habitacional','Famílias antigas estão sem conseguir pagar a moradia no próprio bairro.','home',-10,[['Subsídio habitacional',24000,{home:17},28],['Acolhimento e cadastro',12000,{home:10},12]]],
+  ['school','Superlotação escolar','O crescimento do bairro fez faltar vagas nas escolas próximas.','edu',-9,[['Abrir novas turmas',21000,{edu:17}],['Turnos provisórios',10000,{edu:10}]]],
+  ['unemployment','Fechamento de vagas','Uma mudança econômica reduziu postos de trabalho na região.','jobs',-9,[['Qualificação profissional',18000,{jobs:17}],['Apoio a pequenos negócios',11000,{jobs:11}]]],
+  ['industry','Novas indústrias','Novas fábricas trazem emprego, mas também forte pressão por moradia e ônibus.','jobs',7,[['Planejar expansão inclusiva',22000,{jobs:13,mob:7,water:7}],['Licença com contrapartida',6000,{jobs:9,water:3}]]],
+  ['protest','Manifestação popular','Moradores foram à praça cobrar acesso mais justo aos serviços básicos.','sat',-8,[['Assembleia com investimento',14000,{access:7,culture:7,home:5}],['Escuta e compromisso',4000,{culture:5}]]],
+  ['festival','Movimento cultural','Artistas locais pedem apoio para transformar a praça em palco aberto.','culture',3,[['Apoiar artistas locais',12000,{culture:17,leisure:8}],['Ceder espaço público',4000,{culture:8,leisure:4}]]],
+  ['mutirao','Mutirão comunitário','Vizinhos se organizaram para revitalizar calçadas e bueiros do bairro.','access',3,[['Fornecer materiais',10000,{access:13,water:7}],['Apoio logístico',3000,{access:7}]]]
+].map(([id,name,desc,key,delta,options])=>({id,name,desc,key,delta,options}));
+
+const names=['Lia','João','Marina','Caio','Dandara','Rafael','Aline','Miguel','Helena','Samuel','Nina','Célia','Breno','Yara','Lucas','Leandro','Sofia','Marta','André','Bianca','Rita','Pedro','Iara','Cris'];
+const roles=['estudante','trabalhador','artista local','comerciante','idosa aposentada','pessoa com deficiência','professora','motorista'];
+const concerns={
+  mob:'O ônibus demora demais e sempre passa lotado nos horários de pico. Perdemos horas preciosas só no trajeto.',
+  edu:'Muitos jovens daqui precisam atravessar vários bairros de madrugada só para conseguir uma vaga de escola.',
+  health:'Quando alguém passa mal, tem que pegar dois ônibus até outro bairro. Uma unidade de saúde perto mudaria tudo.',
+  home:'O aluguel subiu tanto nos últimos meses que minha família tem medo de ter que deixar o bairro onde sempre viveu.',
+  jobs:'Aqui tem gente muito capaz querendo trabalhar, mas as vagas e cursos ficam concentrados longe daqui.',
+  culture:'A galera daqui faz rap, slam e grafite incríveis, mas falta um espaço cultural seguro para mostrar nossa identidade.',
+  water:'Toda vez que cai uma chuva mais forte de Curitiba, a rua alaga e o esgoto volta. Precisamos de drenagem urgente.',
+  leisure:'As crianças não têm uma praça iluminada e segura para brincar no fim da tarde. Lazer também é direito.',
+  access:'Faltam rampas, piso tátil e calçadas niveladas. Muita gente idosa ou cadeirante acaba ficando presa dentro de casa.'
+};
+const extraDetails={
+  mob:'Se tivesse mais uma linha ou estação-tubo acessível por aqui, o pessoal chegaria no trabalho e na aula sem exaustão.',
+  edu:'Com uma escola municipal no próprio bairro, os estudantes teriam tempo para estudar, descansar e participar de atividades.',
+  health:'Prevenção perto de casa evita filas gigantes nos hospitais do Centro e salva vidas.',
+  home:'Habitação popular, aluguel social ou um conselho comunitário ajudam a segurar a especulação imobiliária.',
+  jobs:'Um programa de qualificação e apoio ao comércio local faz a renda circular dentro do próprio bairro.',
+  culture:'Quando a prefeitura valoriza a cultura local, o bairro inteiro ganha autoestima e pertencimento.',
+  water:'Saneamento básico não aparece em cartão-postal, mas é o que garante saúde de verdade para todo mundo.',
+  leisure:'Um parque de bairro com araucárias, pista e bancos reúne famílias, jovens e idosos no mesmo espaço.',
+  access:'Arrumar ruas e calçadas parece simples, mas transforma completamente a autonomia de quem circula a pé.'
+};
+
+let lastRender=0,state=null,settings={quality:'auto',zoom:1,touch:'auto',assist:true},difficulty='normal',modal=null,modalLock=false,selection=0,layer='base',time=0,last=0,lastUI=0,lastMini=0,lastSave=0,keys=new Set(),joy={x:0,y:0},pointer=null,route=[],routeKey='',toastTimer=0,camera={x:0,y:0},canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false}),view={w:1,h:1,scale:1,dpr:1},tiles=[],npcs=[],vehicles=[],staticCanvas=null,focused=false,gamepadPrev=[],dlg=null,assistOn=false,assistPath=[],assistGoal='',postponeStoryUntil=0;
+
+function getStore(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function putStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+Object.assign(settings,getStore(SET,{}));
+function regionAt(x,y){return clamp(Math.floor(y/D),0,1)*4+clamp(Math.floor(x/D),0,3)}
+function center(i){return{x:(i%4)*D+320,y:Math.floor(i/4)*D+320}}
+function point(i,gx,gy){return{x:(i%4)*D+gx*G,y:Math.floor(i/4)*D+gy*G}}
+function landmarkPos(i){return{x:(i%4)*D+3*G+80,y:Math.floor(i/4)*D+80}}
+
+function makeDistrict(i){
+  let [name,base,income,rent,color]=defs[i],offsets=[-3,3,-1,-4,2,1,-2,0,-3];
+  let d={name,income,rent,baseRent:rent,color,value:base,protect:0,displaced:0,pop:Math.round(9100+(i%3)*1800),initialPop:0,arrivals:0,sat:base+1,maintenance:0,projects:0,pressure:0,commuters:Math.round(250+base*8)};
+  d.initialPop=d.pop;
+  metrics.forEach((k,j)=>d[k]=clamp(base+offsets[(j+i)%9]+(k==='culture'&&i>=4?9:0)));
+  return d;
+}
+function basicScore(d){return avg(basic.map(k=>d[k]))}
+function accessScore(d){return avg(metrics.map(k=>d[k]))}
+function risk(d){return clamp((d.rent/d.income-.25)*180+Math.max(0,d.value-65)*.55+d.pressure-d.protect*.68)}
+function municipal(ds=state.ds){
+  let a=ds.map(basicScore),gap=Math.max(...a)-Math.min(...a),low=Math.min(...a),ineq=clamp(gap*.63+(100-low)*.37);
+  return{eq:100-ineq,ineq,sat:avg(ds.map(d=>d.sat)),basic:avg(a),low,minService:Math.min(...ds.flatMap(d=>basic.map(k=>d[k]))),culture:avg(ds.map(d=>d.culture)),cultureMin:Math.min(...ds.map(d=>d.culture)),risk:avg(ds.map(risk)),displaced:ds.reduce((s,d)=>s+d.displaced,0),pop:ds.reduce((s,d)=>s+d.pop,0),quality:avg(ds.map(accessScore))};
+}
+function cost(p){return Math.round(p.cost*(state.diff==='easy'?.9:state.diff==='hard'?1.12:1)/100)*100}
+
+function makeState(diff){
+  let ds=defs.map((_,i)=>makeDistrict(i));
+  return{
+    v:5,diff,phase:'prologue',pro:0,
+    trip:{elapsed:0,walk:0,ride:0,wait:0,spent:0,mode:'walk',remaining:0,used:false,notifiedStop:false,busMsg:0},
+    trips:[],ds,before:JSON.parse(JSON.stringify(ds)),beforeM:municipal(ds),
+    cash:500000,tick:0,acc:0,played:0,chapter:0,
+    builds:[],reports:[],photos:[],marks:[],landmarksVisited:[],
+    tasks:{growth:false,festival:false,quizzes:[],side:[],pending:[]},
+    story:{start:false,middle:false,end:false,community:false,supportCount:0,lastSupportTick:-99},
+    events:[],eventHistory:[],nextEvent:3,eventDeck:[],log:[],
+    p:point(2,1,1),gps:null,warning:0,loss:0,ended:false,
+    stats:{revenue:0,expense:0,projects:0,displaced:0},review:null
+  };
+}
+
+const trips=[
+  {name:'Lia',who:'lia',role:'Estudante · Batel',clockStart:'07h05',origin:point(2,1,1),dest:point(2,2,1),stop:point(2,1,2),endStop:point(2,2,2),startMoney:18,fare:5,wait:2,ride:4,description:'Lia acorda às 07h05 no Batel. A escola fica a duas quadras de casa, com calçadas boas e ônibus frequentes.'},
+  {name:'João',who:'joao',role:'Estudante · Sítio Cercado',clockStart:'05h40',origin:point(7,3,3),dest:point(1,2,2),stop:point(7,2,3),endStop:point(1,2,3),startMoney:18,fare:10,wait:12,ride:24,description:'João acorda às 05h40 no Sítio Cercado. Precisa caminhar até o ponto de ônibus, pagar R$ 10 na integração e cruzar vários bairros até o Centro.'}
+];
+function tripDef(){return trips[state.phase==='review'?state.review.index:state.pro]}
+function tripData(){return state.phase==='review'?state.review.trip:state.trip}
+function inTrip(){return state&&['prologue','review'].includes(state.phase)}
+function tripInit(i,review=false){
+  let def=trips[i],d=state.ds[regionAt(def.origin.x,def.origin.y)],improved=review?Math.max(0,d.mob-state.before[regionAt(def.origin.x,def.origin.y)].mob):0;
+  let t={elapsed:0,walk:0,ride:0,wait:0,spent:0,mode:'walk',remaining:0,used:false,notifiedStop:false,busMsg:0,waitPlan:Math.max(1,def.wait-improved*.20),ridePlan:Math.max(3,def.ride-improved*.26),fare:review?Math.max(3,def.fare-Math.floor(improved/12)):def.fare};
+  if(review){state.phase='review';state.review={index:i,trip:t,previous:state.review?.previous||[]}}
+  else{state.pro=i;state.trip=t}
+  assistOn=false;assistGoal='';state.p={...def.origin};
+  setGPS(i===1?def.stop:def.dest,i===1?'1º Ponto de ônibus':'Escola no Batel');
+  routeKey='';save();
+}
+
+function drawPortrait(c,who){
+  let g=c.getContext('2d'),w=c.width,h=c.height;
+  const presets={
+    lia:{bg:'#25596a',skin:'#f0c4a3',hair:'#3c261d',shirt:'#49b6a4',hairStyle:'long',acc:'glasses'},
+    joao:{bg:'#4a3b5c',skin:'#c88f68',hair:'#1e1918',shirt:'#fa8b49',hairStyle:'short',acc:'backpack'},
+    rosa:{bg:'#59384a',skin:'#c48962',hair:'#2f2222',shirt:'#e47d99',hairStyle:'bun',acc:''},
+    ana:{bg:'#2b5245',skin:'#e5b594',hair:'#5a3825',shirt:'#f7cd61',hairStyle:'bob',acc:'glasses'},
+    clara:{bg:'#1d4a5c',skin:'#d9a07b',hair:'#1f252e',shirt:'#49b6a4',hairStyle:'bob',acc:'badge'},
+    dandara:{bg:'#522f4b',skin:'#8d583a',hair:'#1a1414',shirt:'#f7cd61',hairStyle:'curly',acc:''},
+    landmark:{bg:'#1b484f',skin:'#f7cd61',hair:'#49b6a4',shirt:'#244753',hairStyle:'landmark',acc:''},
+    narrator:{bg:'#183a47',skin:'#f7cd61',hair:'#49b6a4',shirt:'#244753',hairStyle:'city',acc:''}
+  };
+  let p=presets[who];
+  if(!p){
+    let n=typeof who==='number'?who:7;
+    let skins=['#f2c9ac','#e2ad87','#c78c65','#9d6847','#73482f'];
+    let hairs=['#1b1716','#3f281b','#6d4628','#b58c52','#9fa7ad'];
+    let shirts=['#49b6a4','#fa8b49','#e47d99','#f7cd61','#6b8fd4','#8bc47a'];
+    let bgs=['#224a59','#3a3f5c','#294f47','#543b46','#47422e'];
+    p={bg:bgs[n%bgs.length],skin:skins[n%skins.length],hair:hairs[(n*3)%hairs.length],shirt:shirts[(n*2)%shirts.length],hairStyle:['short','long','curly','bun'][n%4],acc:n%5===0?'glasses':''};
+  }
+  rect(g,0,0,w,h,p.bg);
+  circle(g,w/2,h/2,w*.42,'#ffffff12');
+  if(p.hairStyle==='city'){
+    rect(g,12,56,16,32,'#49b6a4');rect(g,32,42,18,46,'#fa8b49');rect(g,54,48,16,40,'#f7cd61');rect(g,72,58,14,30,'#e47d99');
+    circle(g,72,24,11,'#f7cd61');rect(g,0,84,w,12,'#102630');return;
+  }
+  if(p.hairStyle==='landmark'){
+    rect(g,0,72,w,24,'#2f6b52');
+    g.fillStyle='#d8f3f0';g.beginPath();g.arc(w/2,72,30,Math.PI,0);g.fill();
+    g.strokeStyle='#ffffff';g.lineWidth=2.5;g.beginPath();g.arc(w/2,72,30,Math.PI,0);g.stroke();
+    line(g,w/2,42,w/2,72,'#ffffff',2);line(g,w/2-15,47,w/2-15,72,'#ffffff',1.8);line(g,w/2+15,47,w/2+15,72,'#ffffff',1.8);
+    circle(g,20,24,9,'#f7cd61');return;
+  }
+  if(p.hairStyle==='long'||p.hairStyle==='bob'){
+    g.fillStyle=p.hair;
+    g.beginPath();g.arc(w/2,41,25,Math.PI,0);g.lineTo(w/2+25,p.hairStyle==='long'?76:60);g.lineTo(w/2-25,p.hairStyle==='long'?76:60);g.closePath();g.fill();
+  }
+  if(p.hairStyle==='bun'){circle(g,w/2,17,11,p.hair);}
+  g.fillStyle=p.shirt;
+  g.beginPath();g.ellipse(w/2,92,34,24,0,Math.PI,0);g.fill();
+  if(p.acc==='backpack'){rect(g,w/2-22,72,7,22,'#244753');rect(g,w/2+15,72,7,22,'#244753');}
+  if(p.acc==='badge'){rect(g,w/2+10,77,11,8,'#f7cd61');}
+  rect(g,w/2-7,59,14,13,p.skin);
+  circle(g,w/2,44,21,p.skin);
+  g.fillStyle=p.hair;
+  if(p.hairStyle==='curly'){
+    for(let a=0;a<7;a++)circle(g,w/2-18+a*6,25+Math.abs(a-3)*2,9,p.hair);
+  }else{
+    g.beginPath();g.arc(w/2,40,21.5,Math.PI*1.05,-Math.PI*.05);g.fill();
+  }
+  circle(g,w/2-8,44,2.6,'#182226');circle(g,w/2+8,44,2.6,'#182226');
+  if(p.acc==='glasses'){
+    g.strokeStyle='#182226';g.lineWidth=2;
+    g.strokeRect(w/2-14,39,11,9);g.strokeRect(w/2+3,39,11,9);
+    line(g,w/2-3,43,w/2+3,43,'#182226',2);
+  }
+  g.strokeStyle='#5a2f26';g.lineWidth=2.2;g.beginPath();g.arc(w/2,50,6,.15*Math.PI,.85*Math.PI);g.stroke();
+}
+
+function startDialogue(steps,opts={}){
+  if(!steps||!steps.length){opts.onEnd?.();return;}
+  dlg={steps,index:0,onEnd:opts.onEnd||null,canLater:Boolean(opts.canLater),onLater:opts.onLater||null,lock:Boolean(opts.lock)};
+  keys.clear();joy.x=joy.y=0;pointer=null;$('knob').style.transform='';$('joy').classList.remove('active');
+  $('stageDetails').classList.add('hidden');
+  $('dialogueWrap').classList.remove('hidden');
+  renderDialogue();
+}
+function renderDialogue(){
+  if(!dlg)return;
+  let step=dlg.steps[dlg.index];
+  if(!step){closeDialogue(true);return;}
+  drawPortrait($('dlgPortrait'),step.who??'narrator');
+  $('dlgScene').textContent=step.scene||'CURITIBA · UMA CIDADE PARA TODOS';
+  $('dlgName').textContent=step.name||'Narrador';
+  $('dlgRole').textContent=step.role||'Geografia';
+  $('dlgStep').textContent=(dlg.index+1)+' / '+dlg.steps.length;
+  $('dlgText').textContent=step.text;
+  let ch=$('dlgChoices');
+  ch.replaceChildren();
+  let hasChoices=Array.isArray(step.choices)&&step.choices.length>0;
+  $('dlgNext').classList.toggle('hidden',hasChoices);
+  $('dlgLater').classList.toggle('hidden',!dlg.canLater||dlg.lock);
+  $('dlgTip').textContent=hasChoices?'Toque ou clique na resposta acima · relógio pausado':'Toque em Continuar (ou Espaço/Enter/E) · relógio pausado';
+  if(hasChoices){
+    step.choices.forEach((c,idx)=>{
+      let b=document.createElement('button');
+      b.type='button';
+      if(c.primary)b.classList.add('dlg-primary-choice');
+      b.textContent=(step.choices.length>1?(idx+1)+'. ':'')+c.label;
+      b.onclick=()=>{
+        if(c.action){
+          let res=c.action();
+          if(res==='stop')return;
+        }
+        if(c.follow&&c.follow.length){
+          dlg.steps.splice(dlg.index+1,0,...c.follow);
+          dlg.index++;
+          renderDialogue();
+        }else{
+          advanceDialogue(true);
+        }
+      };
+      ch.appendChild(b);
+    });
+  }else{
+    $('dlgNext').textContent=step.nextLabel||(dlg.index===dlg.steps.length-1?'Continuar ▸':'Próxima fala ▸');
+  }
+}
+function advanceDialogue(fromChoice=false){
+  if(!dlg)return;
+  let step=dlg.steps[dlg.index];
+  if(!fromChoice&&step?.choices?.length){
+    if(step.choices.length===1){
+      let firstBtn=$('dlgChoices').querySelector('button');
+      if(firstBtn)firstBtn.click();
+    }
+    return;
+  }
+  dlg.index++;
+  if(dlg.index>=dlg.steps.length)closeDialogue(true);
+  else renderDialogue();
+}
+function closeDialogue(runEnd=false){
+  let cb=runEnd?dlg?.onEnd:null;
+  dlg=null;
+  $('dialogueWrap').classList.add('hidden');
+  keys.clear();
+  if(cb)cb();
+  if(state)hud();
+}
+
+function getMiddleMilestone(){
+  let tests=[
+    {name:'Concluir Capítulos 1 e 2 ('+Math.min(2,state.chapter)+'/2)',ok:state.chapter>=2},
+    {name:'Ouvir 3 moradores ('+Math.min(3,state.reports.length)+'/3)',ok:state.reports.length>=3},
+    {name:'Implantar 4 obras ou políticas ('+Math.min(4,state.builds.length)+'/4)',ok:state.builds.length>=4},
+    {name:'Visitar 1 ponto turístico ('+Math.min(1,state.landmarksVisited.length)+'/1)',ok:state.landmarksVisited.length>=1}
+  ];
+  return{tests,done:tests.filter(t=>t.ok).length,ready:tests.every(t=>t.ok)};
+}
+function getFinalMilestone(){
+  let m=municipal();
+  let tests=[
+    {name:'Concluir os 5 capítulos ('+state.chapter+'/5)',ok:state.chapter>=5},
+    {name:'Igualdade social > 80% ('+Math.round(m.eq)+'%)',ok:m.eq>80},
+    {name:'Satisfação popular > 75% ('+Math.round(m.sat)+'%)',ok:m.sat>75},
+    {name:'Menor serviço básico > 70% ('+Math.round(m.minService)+'%)',ok:m.minService>70},
+    {name:'Cultura ≥ 78% ('+Math.round(m.culture)+'%) e Festival realizado',ok:m.culture>=78&&state.tasks.festival}
+  ];
+  return{tests,done:tests.filter(t=>t.ok).length,ready:tests.every(t=>t.ok)};
+}
+function updateStageTracker(){
+  let chip=$('stageChip'),det=$('stageDetails');
+  if(!chip||!det||!state)return;
+  if(inTrip()){
+    let idx=state.phase==='review'?state.review.index:state.pro;
+    chip.textContent=state.phase==='review'?'Revisita ▾':'Prólogo '+(idx+1)+'/2 ▾';
+    det.textContent=idx===0?'Prólogo — Parte 1/2 (Lia · Batel):\n○ Seguir a linha amarela até a ESCOLA (verde)\n○ Observar o tempo e o custo da viagem\n\nDica: toque em ▷ GPS ou aperte G para piloto automático.':'Prólogo — Parte 2/2 (João · Sítio Cercado):\n'+(tripData().used?'✓':'○')+' 1º Ir até o ponto azul ÔNIBUS e apertar E\n○ 2º Desembarcar no Centro e seguir até a ESCOLA\n\nDepois compare as duas realidades!';
+    return;
+  }
+  let s=state.story;
+  if(s.end){
+    chip.textContent='Etapa 3/3 ▾';
+    det.textContent='Campanha concluída! Confira seu painel artístico-geográfico e revisite os trajetos.';
+  }else if(s.middle){
+    let f=getFinalMilestone();
+    chip.textContent='Etapa 2/3 ('+f.done+'/'+f.tests.length+') ▾';
+    det.textContent='Metas para o encerramento inclusivo (sem limite de ciclos):\n'+f.tests.map(t=>(t.ok?'✓ ':'○ ')+t.name).join('\n');
+  }else{
+    let mid=getMiddleMilestone();
+    chip.textContent='Etapa 1/3 ('+mid.done+'/'+mid.tests.length+') ▾';
+    det.textContent='Para liberar o Diálogo da Metade da Campanha:\n'+mid.tests.map(t=>(t.ok?'✓ ':'○ ')+t.name).join('\n');
+  }
+}
+
+function prologueIntro(i,review=false){
+  if(review){
+    let def=trips[i];
+    startDialogue([
+      {scene:'🔁 REVISITA · DEPOIS DA GESTÃO',who:def.who,name:def.name,role:'Comparação de trajeto',text:i===0?'Vou refazer meu caminho aqui pelo Batel para ver como a cidade mudou depois da sua gestão!':'E aí! Vamos testar de novo o caminho do Sítio Cercado até o Centro para sentir se o transporte e o bairro melhoraram!',choices:[{label:'Começar revisita agora',primary:true}]}
+    ],{lock:true,onEnd:()=>{setGPS(i===1?def.stop:def.dest,i===1?'1º Ponto de ônibus':'Escola');hud();}});
+    return;
+  }
+  if(i===0){
+    startDialogue([
+      {scene:'🏛️ INÍCIO DA CAMPANHA · BOAS-VINDAS',who:'ana',name:'Professora Ana',role:'Geografia · 1ª Série',text:'Bem-vindo(a) a Curitiba: Uma Cidade Para Todos!\n\nAntes de assumir a prefeitura e administrar os 8 bairros, você vai viver um prólogo rápido com dois estudantes que têm aula no mesmo horário.'},
+      {scene:'🎮 INSTRUÇÕES · COMO JOGAR',who:'ana',name:'Professora Ana',role:'Guia de Comandos',text:'• Andar: WASD / setas no PC ou joystick no celular.\n• Interagir: aperte E (ou toque no botão E / faixa amarela).\n• GPS automático: toque em "▷ GPS" (ou aperte G) para seguir a linha amarela automaticamente!'},
+      {scene:'🌅 PRÓLOGO · PARTE 1 DE 2 (BATEL · 07H05)',who:'lia',name:'Lia',role:'Estudante · Batel',text:'Oi! Eu sou a Lia. Acordei às 07h05 tranquila porque minha escola fica aqui pertinho no Batel, a duas quadras de casa, com calçadas acessíveis e praças arborizadas.\n\nVamos lá? É só seguir a linha amarela até o marcador verde ESCOLA!',choices:[
+        {label:'Entendi as instruções! Vamos acompanhar a Lia',primary:true}
+      ]}
+    ],{lock:true,onEnd:()=>{setGPS(trips[0].dest,'Escola no Batel');hud();}});
+  }else{
+    startDialogue([
+      {scene:'🌇 PRÓLOGO · PARTE 2 DE 2 (SÍTIO CERCADO · 05H40)',who:'narrator',name:'Narrador',role:'Mesma cidade, outro território',text:'Agora voltamos o relógio para 05h40 da manhã, ainda no amanhecer, lá no Sítio Cercado. É hora de acompanhar o João até a escola.'},
+      {scene:'🏠 MANHÃ NO SÍTIO CERCADO',who:'rosa',name:'Dona Rosa',role:'Mãe do João',text:'Acorda, João! Já são 05h40! Se você perder esse ônibus para o Centro, não chega a tempo da primeira aula. Leva os R$ 18 da passagem!'},
+      {scene:'🚌 OBJETIVO PASSO A PASSO',who:'joao',name:'João',role:'Estudante · Sítio Cercado',text:'Já tô indo, mãe! A passagem com integração custa R$ 10 e a viagem cruza vários bairros.\n\n1º Vá até o marcador azul ÔNIBUS e aperte E para embarcar.\n2º Depois de descer no Centro, siga até o marcador verde ESCOLA!',choices:[
+        {label:'Bora! Vamos até o ponto de ônibus com o João',primary:true}
+      ]}
+    ],{lock:true,onEnd:()=>{setGPS(trips[1].stop,'1º Ponto de ônibus');hud();}});
+  }
+}
+
+function prologueArrival(i,result,review=false){
+  if(review){
+    let old=state.trips[i],diffMin=old.elapsed-result.elapsed;
+    startDialogue([
+      {scene:'🔁 RESULTADO DA REVISITA',who:trips[i].who,name:trips[i].name,role:'Trajeto concluído',text:diffMin>0?`Cheguei em ${result.elapsed} minutos! Antes da sua gestão eu levava ${old.elapsed} minutos — economizei ${diffMin} minutos e gastei ${money(result.spent)}!`:`Cheguei em ${result.elapsed} minutos gastando ${money(result.spent)}. Dá para comparar direitinho com o começo do jogo!`,choices:[{label:'Voltar ao painel de resultados',primary:true}]}
+    ],{lock:true,onEnd:()=>{state.review.previous[i]=result;state.phase='ended';save();openResults();}});
+    return;
+  }
+  if(i===0){
+    startDialogue([
+      {scene:'🏫 CHEGADA NO BATEL',who:'ana',name:'Professora Ana',role:'Escola · Batel',text:'Bom dia, Lia! Chegou super cedo, descansada e ainda sobrou tempo antes do sinal tocar.'},
+      {scene:'🏫 CHEGADA NO BATEL',who:'lia',name:'Lia',role:'Estudante · Batel',text:`Pois é! Levei só ${result.elapsed} minutos e gastei ${money(result.spent)}. Agora vamos ver como é a manhã do João, que mora no Sítio Cercado e estuda no mesmo horário.`,choices:[{label:'Ver a rotina do João (Parte 2/2)',primary:true}]}
+    ],{lock:true,onEnd:()=>{tripInit(1);prologueIntro(1);}});
+  }else{
+    startDialogue([
+      {scene:'🏫 CHEGADA NO CENTRO',who:'joao',name:'João',role:'Estudante · Sítio Cercado',text:`Ufa... cheguei correndo! Foram ${result.elapsed} minutos no total entre caminhada, fila no ponto e ônibus lotado — e ainda gastei ${money(result.spent)} só na ida.`},
+      {scene:'🏫 REFLEXÃO DO PRÓLOGO',who:'ana',name:'Professora Ana',role:'Geografia · 1ª Série',text:'Reparou na diferença? Lia e João têm o mesmo direito à educação, mas o território onde vivem muda completamente o tempo, o custo e o cansaço do dia a dia.\n\nVamos comparar os dados dos dois trajetos!',choices:[{label:'Comparar as duas realidades',primary:true}]}
+    ],{lock:true,onEnd:()=>{state.phase='transition';clearGPS();save();compareTrips();}});
+  }
+}
+
+function openStoryDialogue(type,onDone=null){
+  if(type==='start'){
+    startDialogue([
+      {scene:'🏛️ INÍCIO DA GESTÃO MUNICIPAL',who:'clara',name:'Clara',role:'Secretária de Planejamento',text:'Bem-vindo(a) à Prefeitura de Curitiba! A partir de agora você comanda a gestão sem limite de ciclos, começando com R$ 500.000 em caixa.\n\nSeu objetivo não é apenas fazer a cidade crescer em dinheiro: é reduzir as desigualdades entre bairros como Batel, Tatuquara, Sítio Cercado e CIC.'},
+      {scene:'📋 COMO GOVERNAR A CIDADE',who:'clara',name:'Clara',role:'Orientações da Prefeitura',text:'1. OUÇA MORADORES: chegue perto dos balões "!" e aperte E para registrar relatos.\n2. VISITE PONTOS TURÍSTICOS: procure as estrelas "★" no mapa (como Jardim Botânico e Praça Tiradentes).\n3. INVISTA COM JUSTIÇA: use "＋ Investir" nos bairros mais carentes.\n4. USE O GUIA: toque em "⌖ Guiar" no topo sempre que quiser ir direto ao próximo objetivo!'},
+      {scene:'🌱 CAPÍTULO 1 · A CIDADE QUE TEMOS',who:'clara',name:'Clara',role:'Missão Inicial',text:'Vamos começar: converse com 3 moradores em pelo menos 2 bairros diferentes, visite 1 ponto turístico e responda ao primeiro desafio em "◆ Missões". Boa gestão!',choices:[
+        {label:'Começar a transformar Curitiba!',primary:true}
+      ]}
+    ],{lock:true,onEnd:()=>{state.story.start=true;save();guideToNextObjective(false);onDone?.();}});
+    return;
+  }
+  if(type==='middle'){
+    startDialogue([
+      {scene:'🌆 METADE DA CAMPANHA',who:'clara',name:'Clara',role:'Balanço da Gestão',text:'Agora sim podemos chamar isso de virada de chave! Você já ouviu os moradores, planejou a expansão urbana, começou a investir nos bairros e visitou pontos importantes de Curitiba.\n\nA cidade já está mudando — mas a segunda metade traz desafios mais profundos.'},
+      {scene:'🌆 METADE DA CAMPANHA',who:'ana',name:'Professora Ana',role:'Geografia · 1ª Série',text:'Repare num detalhe fundamental da Geografia urbana: quando você reforma praças, abre linhas de ônibus e melhora um bairro, o preço dos terrenos e dos aluguéis começa a subir.\n\nSe não houver proteção habitacional, as famílias antigas acabam expulsas para ainda mais longe. Esse processo se chama gentrificação!'},
+      {scene:'🌆 PRÓXIMOS PASSOS',who:'clara',name:'Clara',role:'Meta da 2ª Metade',text:'Daqui para frente, combine obras nos bairros mais carentes (como Tatuquara, Sítio Cercado e CIC) com ações de proteção (Habitação Popular, Aluguel Social e Conselhos Comunitários) — e feche celebrando a cultura local com o Festival Comunitário!',choices:[
+        {label:'Entendi! Vamos construir progresso sem expulsar ninguém',primary:true}
+      ]}
+    ],{lock:true,onEnd:()=>{state.story.middle=true;save();toast('★ Diálogo da Metade concluído!');onDone?.();}});
+    return;
+  }
+  if(type==='community'){
+    startDialogue([
+      {scene:'🗣️ ENCONTRO COMUNITÁRIO',who:'dandara',name:'Dandara',role:'Líder Comunitária · Sítio Cercado',text:'Oi! O pessoal dos bairros está acompanhando o trabalho da prefeitura. É ótimo ver obras saindo do papel, mas surgiu uma dúvida importante na assembleia de moradores.'},
+      {scene:'🗣️ ENCONTRO COMUNITÁRIO',who:'dandara',name:'Dandara',role:'Pergunta da Assembleia',text:'Quando uma praça linda ou um novo terminal valoriza muito um bairro e o aluguel começa a disparar, qual atitude protege a população?',choices:[
+        {label:'Implantar habitação popular, aluguel social e ouvir o conselho do bairro',primary:true,follow:[
+          {scene:'🗣️ ENCONTRO COMUNITÁRIO',who:'dandara',name:'Dandara',role:'Líder Comunitária',text:'Isso mesmo! Melhorar o bairro só é justo quando quem construiu a história dali consegue continuar morando nele. A comunidade agradece o compromisso! (+Satisfação e +Cultura)'}
+        ],action:()=>{state.ds.forEach(d=>{d.sat=clamp(d.sat+2);d.culture=clamp(d.culture+2);});}},
+        {label:'Deixar o mercado subir os preços livremente porque isso traz modernidade',follow:[
+          {scene:'🗣️ ENCONTRO COMUNITÁRIO',who:'dandara',name:'Dandara',role:'Líder Comunitária',text:'Aí mora o perigo da gentrificação: a modernidade chega, mas as famílias trabalhadoras são empurradas para áreas ainda mais precárias. Fique atento ao risco de gentrificação!'}
+        ]}
+      ]}
+    ],{canLater:true,onLater:()=>{postponeStoryUntil=state.played+45;closeDialogue(false);},onEnd:()=>{state.story.community=true;save();onDone?.();}});
+    return;
+  }
+  if(type==='support'){
+    let m=municipal();
+    let problem=state.cash<30000?'o orçamento está apertado':m.risk>=45?'o risco de gentrificação está alto e os aluguéis estão pressionando famílias':m.low<50?'alguns bairros ainda estão com serviços básicos muito baixos':'a satisfação popular precisa de atenção';
+    let worst=state.ds.slice().sort((a,b)=>basicScore(a)-basicScore(b))[0];
+    startDialogue([
+      {scene:'🤝 VISITA DE APOIO DA EQUIPE',who:'clara',name:'Clara',role:'Secretária de Planejamento',text:`Ei, respira fundo! Notei que ${problem}. Governar uma cidade inteira não é fácil, e uma fase difícil não acaba com o projeto.`},
+      {scene:'🤝 DICA PRÁTICA',who:'clara',name:'Clara',role:'Orientação de Recuperação',text:`Neste momento, o bairro que mais precisa de atenção é ${worst.name} (média de serviços em ${Math.round(basicScore(worst))}%).\n\n• Se faltar dinheiro, abra "Indicadores" e use o Plano de Recuperação.\n• Se o aluguel disparar, invista em Aluguel Social, Conselho ou Habitação Popular.\n• Resolva eventos urbanos antes do prazo vencer.`,choices:[
+        {label:'Vou reorganizar as prioridades agora!',primary:true},
+        {label:'Abrir "＋ Investir" direto em '+worst.name,action:()=>{state.story.supportCount++;state.story.lastSupportTick=state.tick;save();closeDialogue(false);openBuild(state.ds.indexOf(worst));return 'stop';}}
+      ]}
+    ],{canLater:true,onLater:()=>{postponeStoryUntil=state.played+55;closeDialogue(false);},onEnd:()=>{state.story.supportCount++;state.story.lastSupportTick=state.tick;save();onDone?.();}});
+    return;
+  }
+  if(type==='end'){
+    let r=state.result,m=r.m;
+    let opening={
+      inclusive:'Chegamos ao encerramento da gestão — e que resultado incrível! Os serviços públicos chegaram aos bairros que mais precisavam, os aluguéis foram protegidos e a cultura floresceu em toda Curitiba.',
+      partial:'Chegamos ao fim da gestão! Sua administração trouxe avanços importantes para os bairros, mesmo com algumas metas ainda em andamento. Transformar uma cidade é um trabalho contínuo.',
+      unequal:'Chegamos ao encerramento. A cidade cresceu em recursos, mas a distância entre os bairros mais equipados e os menos atendidos ainda permaneceu alta.',
+      crisis:'Infelizmente a gestão precisou ser encerrada diante de uma crise severa nas contas ou nos serviços essenciais. Mas toda crise traz aprendizados importantes sobre planejamento!'
+    }[r.kind];
+    startDialogue([
+      {scene:'🏆 ENCERRAMENTO DA CAMPANHA',who:'clara',name:'Clara',role:'Balanço Final da Gestão',text:opening+`\n\nResumo final: Igualdade social passou de ${Math.round(state.beforeM.eq)}% para ${Math.round(m.eq)}%, Satisfação popular em ${Math.round(m.sat)}% e ${state.reports.length} relatos registrados na cartografia social.`},
+      {scene:'🌍 REFLEXÃO GEOGRÁFICA',who:'ana',name:'Professora Ana',role:'Geografia · 1ª Série',text:'O que fica dessa jornada? Uma cidade não é desenvolvida apenas quando cresce economicamente ou constrói cartões-postais bonitos.\n\nEla só é verdadeiramente justa quando transporte, escola, saúde, moradia, saneamento, lazer e cultura chegam com dignidade para todos os territórios!'},
+      {scene:'🎨 PAINEL ARTÍSTICO-GEOGRÁFICO',who:'lia',name:'Lia e João',role:'Estudantes de Curitiba',text:'Agora você pode ver o resultado completo, baixar o Painel Artístico-Geográfico em PNG e até revisitar nossos trajetos do prólogo para sentir como Curitiba mudou!',choices:[
+        {label:'🏆 Ver resultados e baixar Painel PNG',primary:true}
+      ]}
+    ],{lock:true,onEnd:()=>{state.story.end=true;save();openResults();onDone?.();}});
+  }
+}
+
+function checkStoryTriggers(){
+  if(!state||state.phase!=='mayor'||state.ended||modal||dlg)return;
+  if(state.played<postponeStoryUntil)return;
+  if(!state.story.start){openStoryDialogue('start');return;}
+  if(!state.story.community&&state.reports.length>=2&&state.builds.length>=2){openStoryDialogue('community');return;}
+  if(!state.story.middle&&getMiddleMilestone().ready){openStoryDialogue('middle');return;}
+  let m=municipal();
+  let needsHelp=state.cash<25000||m.risk>=48||state.loss>=1;
+  if(needsHelp&&state.story.supportCount<2&&state.tick-state.story.lastSupportTick>=6&&state.tick>=4){
+    openStoryDialogue('support');
+  }
+}
+
+function openLandmarkDialogue(lm){
+  let d=state.ds[lm.i],first=!state.landmarksVisited.includes(lm.id);
+  const markVisit=()=>{
+    if(first){
+      state.landmarksVisited.push(lm.id);
+      d.culture=clamp(d.culture+3);
+      d.sat=clamp(d.sat+1);
+      state.marks.push({...landmarkPos(lm.i),i:lm.i,label:'Ponto turístico: '+lm.name,kind:'Lugar importante'});
+      log('Ponto turístico visitado: '+lm.name+' ('+d.name+')');
+      toast('★ '+lm.name+' registrado no Diário! (+Cultura)');
+      first=false;save();
+    }
+  };
+  startDialogue([
+    {scene:'📍 PONTO TURÍSTICO · '+d.name.toUpperCase(),who:'landmark',name:lm.name,role:lm.kind,text:lm.guide+'\n\n'+lm.geo},
+    {scene:'🧭 OLHAR GEOGRÁFICO',who:'ana',name:'Professora Ana',role:'Curiosidade do Território',text:lm.question,choices:lm.options.map((opt,idx)=>({
+      label:opt.label,
+      primary:idx===0,
+      action:()=>{
+        markVisit();
+        if(opt.good){state.cash+=2500;state.stats.revenue+=2500;save();}
+      },
+      follow:[{
+        scene:'📍 '+lm.name.toUpperCase(),who:'ana',name:'Professora Ana',role:opt.good?'Bônus educativo +R$ 2.500':'Reflexão',text:opt.reply
+      }]
+    }))}
+  ],{onEnd:()=>{checkChapter();checkStoryTriggers();}});
+}
+
+function getNextObjective(){
+  if(!state)return{text:'',action:null};
+  if(inTrip()){
+    let d=tripDef(),t=tripData();
+    if(t.mode==='wait')return{text:'Esperando o ônibus chegar...',action:null};
+    if(t.mode==='ride')return{text:'Viajando de ônibus até o Centro...',action:null};
+    if(d.name==='João'&&!t.used)return{text:'1/2: Vá ao ponto ÔNIBUS (azul) e aperte E.',action:()=>{setGPS(d.stop,'1º Ponto de ônibus');assistOn=true;assistGoal='';toast('Seguindo para o ponto de ônibus!');}};
+    return{text:(d.name==='João'?'2/2: ':'')+'Siga a linha amarela até a ESCOLA (verde).',action:()=>{setGPS(d.dest,'Escola');assistOn=true;assistGoal='';toast('Seguindo até a escola!');}};
+  }
+  if(state.phase!=='mayor')return{text:'Partida encerrada.',action:null};
+  if(state.events.length){
+    let e=state.events[0],def=events.find(x=>x.id===e.id);
+    return{text:`URGENTE: ${def.name} em ${state.ds[e.i].name} — resolva agora!`,action:()=>openEvents()};
+  }
+  let c=state.chapter,m=municipal();
+  if(c===0){
+    if(state.reports.length<3||new Set(state.reports.map(r=>r.i)).size<2){
+      let visitedBairros=new Set(state.reports.map(r=>r.i));
+      let cand=npcs.filter(n=>!state.reports.some(r=>r.id===n.id));
+      let diffBairro=cand.filter(n=>!visitedBairros.has(n.i));
+      let target=(visitedBairros.size<2&&diffBairro.length?diffBairro:cand).sort((a,b)=>dist(a.p,state.p)-dist(b.p,state.p))[0]||npcs[0];
+      return{text:`Cap. 1: Fale com moradores (${state.reports.length}/3 relatos, ${visitedBairros.size}/2 bairros).`,action:()=>{focused=target.id;setGPS(nearestRoad(target.p),'Morador · '+target.name);assistOn=true;assistGoal='';toast('Indo até '+target.name+' em '+state.ds[target.i].name);}};
+    }
+    if(!state.landmarksVisited.length){
+      let lm=landmarks.slice().sort((a,b)=>dist(landmarkPos(a.i),state.p)-dist(landmarkPos(b.i),state.p))[0];
+      return{text:`Cap. 1: Visite 1 ponto turístico (★ ${lm.name}).`,action:()=>{setGPS(nearestRoad(landmarkPos(lm.i)),'★ '+lm.short);assistOn=true;assistGoal='';toast('Indo ao ponto turístico '+lm.name);}};
+    }
+    return{text:'Cap. 1: Responda ao Desafio Geográfico!',action:()=>openQuiz(0)};
+  }
+  if(c===1){
+    if(!state.tasks.growth)return{text:'Cap. 2: Escolha o Plano de Expansão Urbana.',action:()=>openGrowth()};
+    if(!state.tasks.quizzes.includes(1))return{text:'Cap. 2: Responda ao Desafio de Urbanização.',action:()=>openQuiz(1)};
+    return{text:`Cap. 2: Complete 3 ciclos (${state.tick}/3) enquanto explora ou investe.`,action:()=>{let unv=landmarks.find(l=>!state.landmarksVisited.includes(l.id));if(unv){setGPS(nearestRoad(landmarkPos(unv.i)),'★ '+unv.short);assistOn=true;assistGoal='';toast('Indo conhecer '+unv.name);}else openBuild();}};
+  }
+  if(c===2){
+    let worstIdx=state.ds.map((d,i)=>({i,v:basicScore(d)})).sort((a,b)=>a.v-b.v)[0].i;
+    if(state.builds.length<5||m.low<60)return{text:`Cap. 3: Invista em ${state.ds[worstIdx].name} (${Math.round(basicScore(state.ds[worstIdx]))}%) · Obras: ${state.builds.length}/5.`,action:()=>openBuild(worstIdx)};
+    return{text:'Cap. 3: Responda ao Desafio de Segregação.',action:()=>openQuiz(2)};
+  }
+  if(c===3){
+    let protCount=state.builds.filter(x=>['housing','rent','council','integrated'].includes(x.id)).length;
+    let riskIdx=state.ds.map((d,i)=>({i,v:risk(d)})).sort((a,b)=>b.v-a.v)[0].i;
+    if(protCount<3||m.risk>=35)return{text:`Cap. 4: Proteja moradia em ${state.ds[riskIdx].name} (risco ${Math.round(risk(state.ds[riskIdx]))}%) · ${protCount}/3.`,action:()=>openBuild(riskIdx)};
+    return{text:'Cap. 4: Responda ao Desafio de Gentrificação.',action:()=>openQuiz(3)};
+  }
+  if(c===4){
+    if(!state.tasks.festival)return{text:'Cap. 5: Organize o Festival Comunitário!',action:()=>openFestival()};
+    if(!state.photos.length)return{text:'Cap. 5: Tire 1 Fotografia Virtual no Diário.',action:()=>openJournal()};
+    if(m.culture<72){
+      let lowC=state.ds.map((d,i)=>({i,v:d.culture})).sort((a,b)=>a.v-b.v)[0].i;
+      return{text:`Cap. 5: Cultura ≥ 72% (atual ${Math.round(m.culture)}%) — foque em ${state.ds[lowC].name}.`,action:()=>openBuild(lowC)};
+    }
+    return{text:'Cap. 5: Responda ao último Desafio!',action:()=>openQuiz(4)};
+  }
+  let worstIdx=state.ds.map((d,i)=>({i,v:basicScore(d)})).sort((a,b)=>a.v-b.v)[0].i;
+  return{text:`Meta final: Igualdade ${Math.round(m.eq)}%/80% · foque em ${state.ds[worstIdx].name}.`,action:()=>openBuild(worstIdx)};
+}
+function guideToNextObjective(notify=true){
+  let obj=getNextObjective();
+  if(obj.action)obj.action();
+  else if(notify)toast('Acompanhe o objetivo atual na tela!');
+  hud();
+}
+
+const palette=['#e4bb89','#c9d4d0','#b6b8d8','#e1a69b','#d4cb9d','#a6c2b1'];
+function seeded(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function makeWorld(){
+  tiles=[];
+  for(let y=0;y<8;y++)for(let x=0;x<16;x++){
+    let i=regionAt(x*G+80,y*G+80),lx=x%4,ly=y%4,n=y*16+x;
+    let types=['house','shop','tower','landmark','empty','school','house','empty','culture','house','clinic','empty','empty','factory','empty','park'];
+    let type=types[ly*4+lx];
+    if(type==='factory'&&i!==4&&i!==5)type='shop';
+    if(type==='tower'&&i>=4)type='house';
+    if(type==='clinic'&&i===1)type='hospital';
+    if(lx===3&&ly===3&&[1,4,7].includes(i))type='bus';
+    tiles.push({id:n,i,x:x*G,y:y*G,type,color:palette[Math.floor(seeded(n)*palette.length)],b:{x:x*G+43,y:y*G+42,w:74,h:76}});
+  }
+  npcs=[];
+  const routes=[
+    [[22,194],[22,286]],
+    [[194,138],[286,138]],
+    [[138,354],[138,446]],
+    [[354,502],[446,502]]
+  ];
+  for(let i=0;i<8;i++){
+    let bx=(i%4)*D,by=Math.floor(i/4)*D;
+    for(let j=0;j<4;j++){
+      let id=i*4+j,r=routes[j],pA={x:bx+r[0][0],y:by+r[0][1]},pB={x:bx+r[1][0],y:by+r[1][1]};
+      let t0=seeded(id+17),p={x:pA.x+(pB.x-pA.x)*t0,y:pA.y+(pB.y-pA.y)*t0};
+      npcs.push({id,i,name:names[id%names.length]+(id>=names.length?' '+['Silva','Costa','Lima','Souza','Rocha'][(i+j)%5]:''),role:roles[(i+j)%roles.length],income:Math.round(defs[i][2]*(.72+seeded(id+90)*.65)),pA,pB,p,dir:j%2?1:-1,pause:j*.9,speed:18+seeded(j+20)*8,color:['#f2bb55','#db7894','#407b91','#e48d52'][j],need:metrics[(i+j*2)%metrics.length]});
+    }
+  }
+  vehicles=[];
+  for(let i=0;i<22;i++){
+    let horizontal=i%2===0,road=1+(i*3)%((horizontal?8:16)-1),dir=i%4<2?1:-1;
+    vehicles.push({horizontal,road,dir,pos:seeded(i+600)*(horizontal?W:H),speed:(i%5===0?93:65+i%6*8),bus:i%5===0,color:['#f8e5be','#be5459','#486c8e','#e5e7e1','#b97b42'][i%5]});
+  }
+  rebuildStatic();
+}
+function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
+function line(c,x,y,x2,y2,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke()}
+function circle(c,x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function text(c,s,x,y,color='#fff',font='12px system-ui',align='left'){c.fillStyle=color;c.font=font;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(s,x,y)}
+function tree(c,x,y,r=10){circle(c,x+3,y+4,r,'#344c3a45');circle(c,x,y,r,'#407a58');circle(c,x-3,y-3,r*.65,'#65996b');circle(c,x+3,y-2,r*.35,'#80ac77')}
+function araucaria(c,x,y,r=12){
+  circle(c,x+3,y+5,r*.9,'#263b2d45');
+  circle(c,x,y,r,'#2e6346');
+  for(let a=0;a<6;a++){let ang=a*Math.PI/3;circle(c,x+Math.cos(ang)*r*.58,y+Math.sin(ang)*r*.58,r*.42,'#46855d');}
+  circle(c,x,y,r*.42,'#6ea872');
+}
+
+function drawLandmark(c,t){
+  let {x,y,w,h}=t.b,lm=landmarks[t.i];
+  rect(c,x-10,y-10,w+20,h+20,'#7ba872');
+  rect(c,x-6,y-6,w+12,h+12,'#dfd6be');
+  if(lm.id==='botanico'){
+    rect(c,x+2,y+44,w-4,26,'#5c9e64');
+    for(let k=0;k<3;k++)rect(c,x+7+k*23,y+49,14,16,'#d95f76');
+    c.fillStyle='#d8f3f4';c.beginPath();c.arc(x+w/2,y+44,29,Math.PI,0);c.fill();
+    c.strokeStyle='#ffffff';c.lineWidth=2.4;c.beginPath();c.arc(x+w/2,y+44,29,Math.PI,0);c.stroke();
+    line(c,x+w/2,y+15,x+w/2,y+44,'#ffffff',2);
+    line(c,x+w/2-14,y+20,x+w/2-14,y+44,'#ffffff',1.8);
+    line(c,x+w/2+14,y+20,x+w/2+14,y+44,'#ffffff',1.8);
+    rect(c,x+8,y+42,w-16,5,'#f7f9f9');
+  }else if(lm.id==='portal'){
+    rect(c,x+6,y+16,w-12,38,'#e5c99f');
+    rect(c,x+4,y+10,w-8,10,'#b5543e');
+    rect(c,x+18,y+30,14,24,'#4d362d');rect(c,x+42,y+30,14,24,'#4d362d');
+    rect(c,x+16,y+21,14,4,'#2f8f5b');rect(c,x+30,y+21,14,4,'#f7f7f7');rect(c,x+44,y+21,14,4,'#c94545');
+    araucaria(c,x+6,y+62,8);araucaria(c,x+w-6,y+62,8);
+  }else if(lm.id==='tiradentes'){
+    rect(c,x+14,y+24,w-28,36,'#e3d7be');
+    c.fillStyle='#8c7963';
+    c.beginPath();c.moveTo(x+14,y+24);c.lineTo(x+23,y+2);c.lineTo(x+32,y+24);c.fill();
+    c.beginPath();c.moveTo(x+42,y+24);c.lineTo(x+51,y+2);c.lineTo(x+60,y+24);c.fill();
+    rect(c,x+31,y+39,12,21,'#534438');circle(c,x+37,y+31,5,'#57788a');
+  }else if(lm.id==='japao'){
+    circle(c,x+w/2,y+48,20,'#5ca7b8');circle(c,x+w/2+5,y+46,9,'#86ccd6');
+    rect(c,x+14,y+11,w-28,6,'#c9403e');rect(c,x+18,y+19,w-36,4,'#c9403e');
+    rect(c,x+20,y+15,5,22,'#b83533');rect(c,x+w-25,y+15,5,22,'#b83533');
+    circle(c,x+8,y+20,8,'#f0a1bc');circle(c,x+w-8,y+22,8,'#f0a1bc');
+  }else if(lm.id==='nautico'){
+    rect(c,x,y+6,w,30,'#4f9bb0');rect(c,x+6,y+16,w-12,4,'#93d1de');
+    rect(c,x,y+38,w,12,'#c7534a');rect(c,x+10,y+41,18,6,'#f6efe2');rect(c,x+44,y+41,18,6,'#f6efe2');
+    araucaria(c,x+12,y+60,8);araucaria(c,x+w-12,y+60,8);
+  }else if(lm.id==='tropeiros'){
+    rect(c,x+6,y+22,w-12,26,'#7d8c8d');
+    rect(c,x+12,y+6,9,16,'#59676b');rect(c,x+28,y+10,9,12,'#59676b');
+    circle(c,x+54,y+34,9,'#d49b54');
+    araucaria(c,x+12,y+60,8);araucaria(c,x+w-12,y+60,8);
+  }else if(lm.id==='cidadania'){
+    rect(c,x+6,y+20,w-12,34,'#469ea0');
+    c.fillStyle='#f4b952';c.beginPath();c.arc(x+w/2,y+20,24,Math.PI,0);c.fill();
+    rect(c,x+16,y+30,12,14,'#e8f6f5');rect(c,x+31,y+30,12,14,'#e8f6f5');rect(c,x+46,y+30,12,14,'#e8f6f5');
+  }else{
+    rect(c,x+4,y+10,w-8,20,'#d45d85');
+    rect(c,x+10,y+14,14,12,'#f7cd61');rect(c,x+28,y+14,16,12,'#49b6a4');rect(c,x+48,y+14,14,12,'#fa8b49');
+    rect(c,x+8,y+36,w-16,24,'#4f6d78');circle(c,x+w/2,y+48,6,'#f7cd61');
+  }
+  rect(c,x-6,y+h-6,w+12,15,'#102630eb');
+  text(c,'★ '+lm.short,x+w/2,y+h+5,'#f7cd61','900 8px system-ui','center');
+}
+
+function drawBuilding(c,t,type=t.type){
+  if(type==='landmark'){drawLandmark(c,t);return;}
+  let {x,y,w,h}=t.b;
+  if(type==='empty'){
+    rect(c,x,y,w,h,'#b7c69e');c.strokeStyle='#f1e9d3';c.lineWidth=2;c.setLineDash([5,5]);c.strokeRect(x,y,w,h);c.setLineDash([]);
+    text(c,'+',x+w/2,y+h/2+8,'#607d62','bold 24px system-ui','center');return;
+  }
+  if(type==='park'||type==='festival'){
+    rect(c,x-8,y-8,w+16,h+16,'#77a66e');rect(c,x+30,y-8,9,h+16,'#ddcfaa');rect(c,x-8,y+32,w+16,9,'#ddcfaa');
+    for(let k=0;k<5;k++)(k%2?araucaria:tree)(c,x+10+(k%2)*51,y+9+Math.floor(k/2)*25,10);
+    circle(c,x+34,y+36,15,'#9ccbd0');circle(c,x+34,y+36,8,'#629ca9');
+    if(type==='festival'){rect(c,x+8,y+10,58,16,'#e47d99');text(c,'PALCO',x+37,y+22,'#192e37','bold 10px system-ui','center')}
+    return;
+  }
+  let colors={school:'#e4aa57',clinic:'#e7e8d9',hospital:'#f0eee4',factory:'#919b99',culture:'#d7849a',housing:'#d4986c',water:'#83b2c1',integrated:'#53a89b',tube:'#a6c9cf',bus:'#b2d5d3',jobs:'#c7ac81',council:'#c9a7c9',rent:'#e4c17f',road:'#b4c1c3'};
+  let col=colors[type]||t.color;
+  rect(c,x+5,y+7,w,h,'#26382e44');rect(c,x,y,w,h,'#778477');rect(c,x,y,w,h-10,col);rect(c,x+3,y+3,w-6,h-17,col);rect(c,x+4,y+4,w-8,4,'#ffffff55');rect(c,x+6,y+h-15,w-12,10,'#53645b');
+  for(let j=0;j<3;j++)rect(c,x+10+j*20,y+17,12,10,'#527180');
+  if(type==='house'){rect(c,x-4,y-4,w+8,34,'#a86b55');line(c,x-4,y+12,x+w+4,y+12,'#824d3d',3);rect(c,x+30,y+37,14,27,'#725d4d')}
+  else if(type==='tower'){rect(c,x+8,y+31,w-16,26,'#91a7ae');for(let j=0;j<3;j++)rect(c,x+12+j*17,y+35,10,16,'#52717f')}
+  else if(type==='factory'){for(let j=0;j<3;j++){rect(c,x+5+j*22,y+31,17,23,'#687e7f');rect(c,x+7+j*22,y+6,8,11,'#59656a')}}
+  else{
+    rect(c,x+7,y+35,w-14,20,'#163744d9');
+    let name={school:'ESCOLA',clinic:'SAÚDE',hospital:'HOSPITAL',culture:'ARTE',shop:'LOJA',housing:'MORADIA',water:'ÁGUA',integrated:'REDE',tube:'TUBO',bus:'TERMINAL',jobs:'TRABALHO',council:'CONSELHO',rent:'ALUGUEL',road:'ACESSO'}[type]||type;
+    text(c,name,x+w/2,y+49,'#fff','bold 9px system-ui','center');
+  }
+  if(type==='clinic'||type==='hospital'){rect(c,x+w/2-3,y+5,6,15,'#d46570');rect(c,x+w/2-7,y+10,14,5,'#d46570')}
+}
+
+function rebuildStatic(){
+  staticCanvas=document.createElement('canvas');staticCanvas.width=W;staticCanvas.height=H;
+  let c=staticCanvas.getContext('2d',{alpha:false});
+  for(let i=0;i<8;i++){let p=center(i);rect(c,p.x-320,p.y-320,D,D,defs[i][4])}
+  for(let t of tiles){
+    let x=t.x,y=t.y;
+    rect(c,x+17,y+17,126,126,'#d9d1bb');rect(c,x+25,y+25,110,110,'#9db18b');rect(c,x+30,y+30,100,100,'#bac4a2');
+    for(let j=0;j<3;j++)(j===1?araucaria:tree)(c,x+30+j*48,y+30,7);
+    let built=state?.builds?.filter(b=>b.tile===t.id).at(-1);
+    drawBuilding(c,t,built?built.id:t.type);
+    if(t.type==='culture'){rect(c,x+47,y+119,66,10,'#d36588');text(c,'MEMÓRIA VIVA',x+80,y+127,'#fff','bold 7px system-ui','center')}
+  }
+  for(let y=0;y<8;y++){let x=3*G+132;rect(c,x,y*G+20,17,120,'#6ba9b8');rect(c,x+2,y*G+20,3,120,'#9bced1')}
+  for(let x=0;x<=W;x+=G){rect(c,x-15,0,30,H,'#526368');for(let y=0;y<H;y+=36)rect(c,x-1,y+10,2,12,'#cbbf9388')}
+  for(let y=0;y<=H;y+=G){rect(c,0,y-15,W,30,'#526368');for(let x=0;x<W;x+=36)rect(c,x+10,y-1,12,2,'#cbbf9388')}
+  for(let x=G;x<W;x+=G)for(let y=G;y<H;y+=G){
+    rect(c,x-15,y-15,30,30,'#526368');
+    for(let k=-10;k<=10;k+=7){rect(c,x+k,y-22,3,6,'#f4eee3aa');rect(c,x+k,y+16,3,6,'#f4eee3aa');rect(c,x-22,y+k,6,3,'#f4eee3aa');rect(c,x+16,y+k,6,3,'#f4eee3aa')}
+    rect(c,x+21,y-24,4,11,'#33444a');circle(c,x+23,y-26,3,'#6fbd83');
+  }
+  for(let i=0;i<8;i++){
+    let p=point(i,1,2);rect(c,p.x+19,p.y+6,27,13,'#1a6476');rect(c,p.x+23,p.y+8,19,8,'#b4d6d6');
+    let p2=point(i,2,3);rect(c,p2.x+19,p2.y+6,28,13,'#1a6476');rect(c,p2.x+23,p2.y+8,19,8,'#b4d6d6');
+    let ctr=center(i);
+    text(c,defs[i][0].toUpperCase(),ctr.x,ctr.y-286,'#17354144','900 18px system-ui','center');
+  }
+}
+
+function collides(x,y){
+  if(x<8||y<8||x>W-8||y>H-8)return true;
+  let tx=Math.min(15,Math.floor(x/G)),ty=Math.min(7,Math.floor(y/G)),t=tiles[ty*16+tx];
+  if(!t)return false;
+  let b=t.b,built=state?.builds?.some(p=>p.tile===t.id);
+  if((t.type==='empty'||t.type==='park')&&!built)return false;
+  return x>b.x-7&&x<b.x+b.w+7&&y>b.y-7&&y<b.y+b.h+7;
+}
+function nearestRoad(p){
+  let gx=Math.round(p.x/G)*G,gy=Math.round(p.y/G)*G;
+  let q=Math.abs(p.x-gx)<Math.abs(p.y-gy)?{x:gx,y:p.y}:{x:p.x,y:gy};
+  return{x:clamp(q.x,8,W-8),y:clamp(q.y,8,H-8)};
+}
+function setGPS(p,label){state.gps={x:clamp(p.x,8,W-8),y:clamp(p.y,8,H-8),label};routeKey='';}
+function clearGPS(){state.gps=null;route=[];routeKey='';assistOn=false;assistGoal='';focused=false;}
+function resize(){
+  let b=$('stage').getBoundingClientRect();
+  if(!b.width||!b.height)return;
+  let dpr=settings.quality==='low'?1:Math.min(1.5,window.devicePixelRatio||1);
+  canvas.width=Math.round(b.width*dpr);canvas.height=Math.round(b.height*dpr);
+  view.w=b.width;view.h=b.height;view.dpr=dpr;
+  let baseScale=b.height<420?clamp(b.height/310,.70,.98):b.width<560?clamp(b.width/440,.72,1.02):clamp(Math.min(b.width/700,b.height/420),.62,1.1);
+  view.scale=baseScale*Number(settings.zoom);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function drawPerson(c,p,color,walk,label,player=false,badge=null){
+  let x=p.x,y=p.y;
+  circle(c,x+2,y+5,8,'#25372e55');
+  line(c,x-3,y+3,x-4+Math.sin(walk)*3,y+8,'#25393d',3);
+  line(c,x+3,y+3,x+4-Math.sin(walk)*3,y+8,'#25393d',3);
+  circle(c,x,y,6.5,color);circle(c,x,y-7,4.6,'#e7b99b');
+  if(player){
+    c.strokeStyle='#f9d45f';c.lineWidth=2.4;c.beginPath();c.arc(x,y-1,13,0,Math.PI*2);c.stroke();
+    rect(c,x-Math.max(22,label.length*4),y-31,Math.max(44,label.length*8),15,'#102630e8');
+    text(c,label,x,y-20,'#f7cd61','bold 11px system-ui','center');
+  }else{
+    if(badge==='!'){
+      let bob=Math.sin(time*5)*2.5;
+      circle(c,x,y-22+bob,8.5,'#f7cd61');
+      c.strokeStyle='#102630';c.lineWidth=1.5;c.stroke();
+      text(c,'!',x,y-18+bob,'#102630','900 12px system-ui','center');
+    }else if(badge==='ok'){
+      circle(c,x,y-21,6.5,'#49b6a4');
+      text(c,'✓',x,y-17.5,'#102630','900 9px system-ui','center');
+    }
+    if(label){
+      rect(c,x-Math.max(24,label.length*3.4),y-38,Math.max(48,label.length*6.8),14,'#14313be6');
+      text(c,label,x,y-28,'#fff','bold 10px system-ui','center');
+    }
+  }
+}
+function marker(c,p,label,col='#f7cd61'){
+  let pulse=1+Math.sin(time*4.5)*.18;
+  circle(c,p.x,p.y,15*pulse,col+'55');
+  c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.arc(p.x,p.y,15*pulse,0,Math.PI*2);c.stroke();
+  let bw=Math.max(62,label.length*7.4);
+  rect(c,p.x-bw/2,p.y-38,bw,17,'#102630f2');
+  c.strokeStyle=col;c.lineWidth=1.2;c.strokeRect(p.x-bw/2,p.y-38,bw,17);
+  text(c,label,p.x,p.y-26,col,'bold 10.5px system-ui','center');
+}
+function drawCompassArrow(c,from,to){
+  let ang=Math.atan2(to.y-from.y,to.x-from.x),r=24;
+  c.save();c.translate(from.x+Math.cos(ang)*r,from.y+Math.sin(ang)*r);c.rotate(ang);
+  c.fillStyle='#f7cd61';c.strokeStyle='#102630';c.lineWidth=1.5;
+  c.beginPath();c.moveTo(8,0);c.lineTo(-5,-5);c.lineTo(-2,0);c.lineTo(-5,5);c.closePath();c.fill();c.stroke();
+  c.restore();
+}
+function render(){
+  if(!state||!staticCanvas||!view.w)return;
+  let c=ctx,s=view.scale,p=state.p,ww=view.w/s,hh=view.h/s;
+  camera.x=clamp(p.x-ww/2,0,Math.max(0,W-ww));
+  camera.y=clamp(p.y-hh/2,0,Math.max(0,H-hh));
+  c.setTransform(view.dpr,0,0,view.dpr,0,0);
+  rect(c,0,0,view.w,view.h,'#93a887');
+  c.save();c.scale(s,s);c.translate(-camera.x,-camera.y);
+  let sw=Math.min(W-camera.x,ww),sh=Math.min(H-camera.y,hh);
+  if(sw>0&&sh>0)c.drawImage(staticCanvas,camera.x,camera.y,sw,sh,camera.x,camera.y,sw,sh);
+  const visible=(x,y)=>x>=camera.x-60&&y>=camera.y-60&&x<=camera.x+ww+60&&y<=camera.y+hh+60;
+  for(let ix=Math.max(1,Math.floor(camera.x/G));ix<=Math.min(15,Math.ceil((camera.x+ww)/G));ix++)
+    for(let iy=Math.max(1,Math.floor(camera.y/G));iy<=Math.min(7,Math.ceil((camera.y+hh)/G));iy++){
+      let x=ix*G,y=iy*G;
+      circle(c,x+23,y-26,3,Math.floor(time/4)%2===0?'#86dd91':'#e36a62');
+      circle(c,x-26,y+23,3,Math.floor(time/4)%2===0?'#e36a62':'#86dd91');
+    }
+  for(let v of vehicles){
+    let x=v.horizontal?v.pos:v.road*G+(v.dir===1?-7:7),y=v.horizontal?v.road*G+(v.dir===1?7:-7):v.pos;
+    if(!visible(x,y))continue;
+    c.save();c.translate(x,y);if(!v.horizontal)c.rotate(Math.PI/2);
+    let l=v.bus?40:22;
+    rect(c,-l/2+2,-5,l,13,'#1c30364d');rect(c,-l/2,-6,l,12,v.bus?'#ca554d':v.color);rect(c,-l/2+4,-4,l-8,8,'#b6ced0');
+    if(v.bus){rect(c,-l/2+10,-6,2,12,'#eee7d8');rect(c,4,-6,2,12,'#eee7d8')}
+    c.restore();
+  }
+  if(!inTrip()){
+    for(let lm of landmarks){
+      let lp=landmarkPos(lm.i);
+      if(!visible(lp.x,lp.y))continue;
+      let vis=state.landmarksVisited.includes(lm.id),bob=Math.sin(time*4+lm.i)*2.5;
+      circle(c,lp.x,lp.y-46+bob,10,vis?'#49b6a4':'#f7cd61');
+      c.strokeStyle='#102630';c.lineWidth=1.8;c.stroke();
+      text(c,vis?'✓':'★',lp.x,lp.y-42+bob,'#102630','900 11px system-ui','center');
+    }
+    let closestNpc=npcs.slice().sort((a,b)=>dist(a.p,p)-dist(b.p,p))[0];
+    for(let n of npcs){
+      if(!visible(n.p.x,n.p.y))continue;
+      let heard=state.reports.some(r=>r.id===n.id);
+      let showName=closestNpc&&closestNpc.id===n.id&&dist(n.p,p)<78;
+      drawPerson(c,n.p,n.color,n.pause>0?0:time*6,showName?n.name:'',false,heard?'ok':'!');
+    }
+  }
+  if(state.gps){
+    let key=Math.round(p.x/30)+','+Math.round(p.y/30)+','+state.gps.x+','+state.gps.y;
+    if(key!==routeKey){route=pathSmart(p,state.gps);routeKey=key}
+    c.strokeStyle='#f9d55a';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';c.setLineDash([10,10]);
+    c.beginPath();c.moveTo(p.x,p.y);for(let a of route)c.lineTo(a.x,a.y);c.stroke();c.setLineDash([]);
+    if(visible(state.gps.x,state.gps.y))marker(c,state.gps,state.gps.label);
+    if(dist(p,state.gps)>45)drawCompassArrow(c,p,state.gps);
+  }
+  if(inTrip()){
+    let t=tripDef();
+    if(visible(t.dest.x,t.dest.y))marker(c,t.dest,'ESCOLA','#8cf5b2');
+    if(visible(t.stop.x,t.stop.y)&&!tripData().used)marker(c,t.stop,'ÔNIBUS · E','#8ee4ff');
+  }
+  if(state.phase==='mayor'){
+    for(let e of state.events){let q=point(e.i,2,2);if(visible(q.x,q.y))marker(c,q,'! '+events.find(x=>x.id===e.id).name,'#ff9b79')}
+    for(let m of state.marks)if(visible(m.x,m.y))circle(c,m.x,m.y,5,'#e47d99');
+  }
+  if(inTrip()&&tripData().mode==='ride'){
+    rect(c,p.x-22,p.y-9,44,18,'#c45e55');rect(c,p.x-16,p.y-5,32,10,'#d2e4dd');
+    text(c,tripDef().name+' · no ônibus',p.x,p.y-15,'#fff','bold 11.5px system-ui','center');
+  }else{
+    drawPerson(c,p,'#276f78',time*9,state.phase==='mayor'?'Você':tripDef().name,true);
+  }
+  c.restore();
+  if(inTrip()&&tripDef().name==='João'&&tripData().elapsed<24){
+    let alpha=clamp((24-tripData().elapsed)/24,0,1)*.24;
+    rect(c,0,0,view.w,view.h,`rgba(18,32,68,${alpha.toFixed(2)})`);
+  }
+}
+
+function drawMap(c,ds=state.ds,mode='base',opts={}){
+  let w=c.canvas.width,h=c.canvas.height,sx=w/W,sy=h/H;
+  rect(c,0,0,w,h,'#203e49');
+  for(let i=0;i<8;i++){
+    let d=ds[i],p=center(i),v=mode==='income'?clamp(d.income/65):mode==='ineq'?(Math.max(...ds.map(basicScore))-basicScore(d))*.63+(100-basicScore(d))*.37:mode==='risk'?risk(d):mode==='services'?basicScore(d):d[mode];
+    let col=mode==='base'?defs[i][4]:`hsl(${(mode==='risk'||mode==='ineq'?100-v:v)*1.15},48%,${48+(v||0)*.10}%)`;
+    rect(c,(p.x-320)*sx,(p.y-320)*sy,D*sx,D*sy,col);
+    for(let j=1;j<4;j++){
+      line(c,(p.x-320+j*160)*sx,(p.y-320)*sy,(p.x-320+j*160)*sx,(p.y+320)*sy,'#354e5366',Math.max(1,w/460));
+      line(c,(p.x-320)*sx,(p.y-320+j*160)*sy,(p.x+320)*sx,(p.y-320+j*160)*sy,'#354e5366',Math.max(1,w/460));
+    }
+    c.strokeStyle='#263d42';c.lineWidth=Math.max(1,w/260);c.strokeRect((p.x-320)*sx,(p.y-320)*sy,D*sx,D*sy);
+    let fs=w<300?8:Math.max(10,w/52);
+    text(c,d.name==='Cidade Industrial de Curitiba'?'CIC':d.name,p.x*sx,p.y*sy-3,'#152e36',`bold ${fs}px system-ui`,'center');
+    if(mode!=='base')text(c,mode==='income'?money(d.income):Math.round(v)+'%',p.x*sx,p.y*sy+fs+2,'#152e36',`bold ${fs}px system-ui`,'center');
+  }
+  if(opts.live){
+    for(let lm of landmarks){let lp=landmarkPos(lm.i);circle(c,lp.x*sx,lp.y*sy,w<300?2.6:5,'#f7cd61');}
+    for(let m of state.marks)circle(c,m.x*sx,m.y*sy,w<300?2:4,'#b52d68');
+    for(let e of state.events){let p=point(e.i,2,2);circle(c,p.x*sx,p.y*sy,w<300?4:7,'#ff7c41')}
+    if(state.gps){circle(c,state.gps.x*sx,state.gps.y*sy,w<300?3:6,'#f9d34e');line(c,state.p.x*sx,state.p.y*sy,state.gps.x*sx,state.gps.y*sy,'#d88218',2)}
+    circle(c,state.p.x*sx,state.p.y*sy,w<300?4:7,'#fff');circle(c,state.p.x*sx,state.p.y*sy,w<300?2:4,'#103541');
+  }
+}
+
+function coverArt(){
+  let c=$('cover').getContext('2d'),w=600,h=700;
+  rect(c,0,0,w,h,'#122b37');circle(c,455,115,73,'#f5c85e');
+  for(let i=0;i<10;i++){
+    let x=i*62-10,y=220+seeded(i)*165,bh=h-y-75;
+    rect(c,x+5,y+8,56,bh,'#081a2444');rect(c,x,y,56,bh,['#3c9b97','#ee854e','#d77a95','#f1c65e','#56828f'][i%5]);
+    for(let j=0;j<Math.floor(bh/43);j++)for(let k=0;k<2;k++)rect(c,x+11+k*24,y+18+j*43,11,19,'#fff4ce');
+  }
+  c.fillStyle='#d8f3f4';c.beginPath();c.arc(140,565,78,Math.PI,0);c.fill();
+  c.strokeStyle='#ffffff';c.lineWidth=3.5;c.beginPath();c.arc(140,565,78,Math.PI,0);c.stroke();
+  line(c,140,487,140,565,'#ffffff',3);line(c,104,497,104,565,'#ffffff',2.5);line(c,176,497,176,565,'#ffffff',2.5);
+  rect(c,0,565,w,135,'#284b53');
+  for(let i=0;i<8;i++)(i%2?araucaria:tree)(c,20+i*81,575,23);
+  rect(c,0,610,w,50,'#465f66');for(let x=0;x<w;x+=50)rect(c,x,634,27,3,'#edcf84');
+  rect(c,245,616,128,34,'#c45e55');for(let x=255;x<362;x+=23)rect(c,x,620,17,19,'#bad6d7');
+  circle(c,268,650,8,'#1b2c33');circle(c,350,650,8,'#1b2c33');
+  text(c,'A CIDADE É DE TODOS.',30,95,'#f6e9d3','bold 16px system-ui');
+  text(c,'GEOGRAFIA  /  ARTE  /  CIDADANIA',30,124,'#75c2b5','bold 12px system-ui');
+}
+
+function income(){return Math.round(35500+avg(state.ds.map(d=>d.jobs))*165+(municipal().pop-85000)*.035)}
+function expense(){return Math.round(14000+state.ds.reduce((s,d)=>s+d.maintenance,0)+state.ds.reduce((s,d)=>s+d.arrivals,0)*.14)}
+function balance(){return income()-expense()}
+function applyImpact(d,impact,factor=1){for(let [k,v] of Object.entries(impact))d[k]=clamp(d[k]+v*factor)}
+function log(s){state.log.unshift({tick:state.tick,text:s});state.log=state.log.slice(0,80)}
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');toastTimer=3.4}
+function nearestPlot(i){return tiles.filter(t=>t.i===i&&t.type==='empty'&&!state.builds.some(b=>b.tile===t.id)).sort((a,b)=>dist({x:a.x+80,y:a.y+80},state.p)-dist({x:b.x+80,y:b.y+80},state.p))[0]}
+function physical(id){return ['school','clinic','hospital','tube','housing','park','culture','water','integrated','bus','jobs'].includes(id)}
+
+function invest(id,i,tile=null){
+  if(state.phase!=='mayor'||state.ended)return false;
+  let p=project(id),d=state.ds[i];
+  if(!p||!d||state.cash<cost(p)){toast('Orçamento insuficiente.');return false}
+  if(id==='festival'&&state.tasks.festival){toast('O festival já foi organizado.');return false}
+  let lot=physical(id)?(tile!==null?tiles[tile]:nearestPlot(i)):null;
+  if(physical(id)&&(!lot||lot.i!==i||lot.type!=='empty'||state.builds.some(b=>b.tile===lot.id))){toast('Não há terreno livre. Escolha outra região ou política.');return false}
+  state.cash-=cost(p);state.stats.expense+=cost(p);d.maintenance+=p.maint;d.projects++;state.stats.projects++;
+  applyImpact(d,p.impact);d.sat=clamp(d.sat+4);
+  let protective={housing:26,rent:36,council:20,integrated:12};
+  if(protective[id]){
+    d.protect=clamp(d.protect+protective[id]);
+    d.rent=Math.max(d.baseRent*.75,d.rent*(id==='rent'?.87:.96));
+    d.pressure=Math.max(0,d.pressure-10);
+  }else if(id!=='festival'){
+    let growth=['park','road','bus','hospital'].includes(id)?8:4;
+    d.value=clamp(d.value+growth,0,160);
+    d.pressure=clamp(d.pressure+growth*(1-d.protect/125));
+    d.rent*=1+growth*.005*(1-d.protect/125);
+  }
+  if(id==='jobs')d.income+=Math.round(d.income*.07);
+  if(id==='festival'){
+    state.tasks.festival=true;
+    state.marks.push({...center(i),i,label:'Festival comunitário',kind:'Cultura'});
+    for(let n of state.ds)n.culture=clamp(n.culture+3);
+    log('Festival: artistas locais ocuparam a praça com rap, funk, slam e grafite.');
+  }
+  if(id==='integrated')d.pressure=Math.max(0,d.pressure-5);
+  if(['hospital','bus','integrated','water'].includes(id)){
+    let p0=lot?{x:lot.x+80,y:lot.y+80}:center(i);
+    for(let j=0;j<8;j++)if(j!==i&&dist(p0,center(j))<830)applyImpact(state.ds[j],p.impact,id==='hospital'?.15:.13);
+  }
+  state.builds.push({id,i,tile:lot?lot.id:null,tick:state.tick});
+  if(lot)drawBuilding(staticCanvas.getContext('2d'),lot,id);
+  log(p.name+' · '+d.name+' · '+money(cost(p)));
+  toast('✓ '+p.name+' implantado em '+d.name+'!');
+  if(lot)setGPS(nearestRoad({x:lot.x+80,y:lot.y+80}),p.name);
+  save();hud();return true;
+}
+
+function growthPlan(i,kind){
+  if(state.tasks.growth||state.phase!=='mayor')return;
+  let d=state.ds[i],price=kind==='compact'?36000:22000;
+  if(state.cash<price){toast('Saldo insuficiente');return}
+  state.cash-=price;state.stats.expense+=price;state.tasks.growth=true;state.tasks.growthChoice=kind;
+  let arrivals=900;d.pop+=arrivals;d.arrivals+=arrivals;
+  if(kind==='compact'){applyImpact(d,{mob:9,home:8,water:8,jobs:8});d.protect=clamp(d.protect+12);d.maintenance+=450}
+  else{applyImpact(d,{jobs:14,mob:-6,water:-7,home:-5});d.value+=7;d.pressure+=5;let n=state.ds[(i+1)%8];n.pop+=350;n.arrivals+=350}
+  log('Plano de expansão: '+(kind==='compact'?'adensamento com infraestrutura':'expansão periférica industrial')+' em '+d.name);
+  save();closeModal(true);
+  startDialogue([
+    {scene:'🏗️ EXPANSÃO URBANA DEFINIDA',who:'clara',name:'Clara',role:'Secretária de Planejamento',text:kind==='compact'?`Excelente escolha em ${d.name}! Os 900 novos moradores chegam já com transporte, moradia, saneamento e proteção contra especulação.`:`A expansão periférica em ${d.name} trouxe muitos empregos rápidos, mas aumentou a pressão sobre ônibus, água e moradia. Acompanhe de perto nos indicadores!`,choices:[{label:'Continuar gestão',primary:true}]}
+  ],{onEnd:()=>{checkChapter();checkStoryTriggers();}});
+}
+
+function triggerEvent(){
+  if(state.events.length>=2)return;
+  let deck=state.eventDeck;
+  if(!deck.length){deck.push(...events.map(e=>e.id));for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}
+  let id=deck.pop(),def=events.find(e=>e.id===id),scores=state.ds.map((d,i)=>({i,v:def.key==='home'?100-risk(d):d[def.key]??d.sat})).sort((a,b)=>a.v-b.v);
+  let i=Math.random()<.65?pick(scores.slice(0,3)).i:Math.floor(Math.random()*8),d=state.ds[i];
+  d[def.key]=clamp(d[def.key]+def.delta);
+  if(id==='spec'){d.value+=11;d.pressure+=13;d.rent*=1.10}
+  if(id==='housing')d.pressure+=14;
+  if(id==='industry'){d.pop+=320;d.arrivals+=320;d.water=clamp(d.water-4);d.mob=clamp(d.mob-4)}
+  let e={uid:state.tick+'-'+id,id,i,end:state.tick+4};
+  state.events.push(e);log('Evento: '+def.name+' em '+d.name);
+  setGPS(point(i,2,2),def.name);
+  toast('⚑ NOVO EVENTO: '+def.name+' em '+d.name+'!');
+}
+function resolveEvent(uid,k){
+  let e=state.events.find(e=>e.uid===uid);if(!e)return;
+  let def=events.find(d=>d.id===e.id),o=def.options[k];
+  if(!o||state.cash<o[1]){toast('Saldo insuficiente');return}
+  let d=state.ds[e.i];state.cash-=o[1];state.stats.expense+=o[1];
+  applyImpact(d,o[2]);d.sat=clamp(d.sat+5);
+  if(o[3]){d.protect=clamp(d.protect+o[3]);d.pressure=Math.max(0,d.pressure-o[3]*.7);d.rent=Math.max(d.baseRent*.75,d.rent*.92)}
+  state.events=state.events.filter(x=>x!==e);
+  state.eventHistory.push({id:e.id,i:e.i,result:o[0]});
+  log(def.name+' resolvido: '+o[0]);save();openEvents();
+}
+
+function tick(){
+  if(state.phase!=='mayor'||state.ended)return;
+  state.tick++;
+  let rev=income(),exp=expense();
+  state.cash+=rev-exp;state.stats.revenue+=rev;state.stats.expense+=exp;
+  for(let d of state.ds){
+    let growth=Math.round(15+d.jobs*.25+(state.tasks.growth?10:0));
+    d.pop+=growth;d.arrivals+=growth;
+    d.commuters=Math.round((d.commuters??500)*.94+(d.jobs*11+(state.tasks.growth?180:0))*.06);
+    let demand=growth/Math.max(1,d.pop)*80;
+    d.mob=clamp(d.mob-(d.commuters/Math.max(1,d.pop))*.55);
+    for(let k of ['mob','edu','health','home','water'])d[k]=clamp(d[k]-demand*(state.diff==='hard'?1.5:state.diff==='easy'?.65:1));
+    d.income+=Math.round(d.jobs/30);
+    let target=d.baseRent*(1+Math.max(0,d.value-defs[state.ds.indexOf(d)][1])*.018)*(1-d.protect*.0035);
+    d.rent=Math.max(d.baseRent*.65,d.rent+(target-d.rent)*.13+d.pressure*.12);
+    d.pressure=Math.max(0,d.pressure-.7);
+    let r=risk(d);
+    if(r>48&&d.rent/d.income>.32){
+      let leaving=Math.min(30,Math.ceil((r-48)*.27));
+      d.displaced+=leaving;d.pop-=leaving*2;
+      d.home=clamp(d.home-leaving*.05);d.culture=clamp(d.culture-leaving*.055*(1-d.protect/100));
+      let other=state.ds.filter(x=>x!==d).sort((a,b)=>a.rent-b.rent)[0];
+      other.pop+=leaving*2;other.arrivals+=leaving*2;other.home=clamp(other.home-leaving*.02);
+    }
+    let targetSat=accessScore(d)*.87+(100-r)*.13;
+    d.sat=clamp(d.sat+(targetSat-d.sat)*.22);
+  }
+  for(let e of [...state.events])if(state.tick>=e.end){
+    let def=events.find(d=>d.id===e.id),d=state.ds[e.i];
+    if(def.delta<0){d[def.key]=clamp(d[def.key]-4);d.sat=clamp(d.sat-5)}
+    state.events=state.events.filter(x=>x!==e);
+    state.eventHistory.push({id:e.id,i:e.i,result:'Prazo expirado'});
+    log(def.name+' terminou sem intervenção.');
+  }
+  let firedEvent=false;
+  if(state.tick>=state.nextEvent){triggerEvent();firedEvent=true;state.nextEvent=state.tick+(state.diff==='hard'?3:state.diff==='easy'?6:5)}
+  let m=municipal(),crisis=state.cash<0||m.minService<19;
+  state.loss=crisis?state.loss+1:Math.max(0,state.loss-1);
+  if(state.loss>0){toast('Atenção: crise por '+state.loss+' ciclo(s). Abra Indicadores.');if(state.loss>=5){finish('crisis');return}}
+  else if(!firedEvent){let net=rev-exp;toast('Ciclo '+state.tick+': '+(net>=0?'+':'-')+money(Math.abs(net))+' no caixa');}
+  if(state.chapter>=5&&winPossible()){finish();return}
+  save();hud();checkStoryTriggers();
+}
+function winPossible(){let m=municipal();return m.eq>80&&m.ineq<20&&m.sat>75&&m.minService>70&&m.culture>=78&&m.cultureMin>=65&&m.displaced<municipal().pop*.01&&balance()>=0&&state.cash>=0&&state.tasks.festival&&state.chapter>=5}
+function recovery(){
+  if(state.phase!=='mayor'||state.cash>50000||state.tasks.recovery)return;
+  state.tasks.recovery=true;state.cash+=90000;state.stats.revenue+=90000;
+  state.ds.forEach(d=>{d.sat=clamp(d.sat-3);d.maintenance=Math.max(0,d.maintenance-350)});
+  log('Acordo emergencial de recuperação: repasse fictício e revisão de contratos.');save();openStats();
+}
+
+function btn(label,fn,cls='',disabled=false){let b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.disabled=disabled;b.addEventListener('click',fn);return b}
+function openModal(title,body,actions=[],lock=false,id='generic'){
+  if(dlg)closeDialogue(false);
+  $('stageDetails').classList.add('hidden');
+  modal=id;modalLock=lock;
+  $('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBody').scrollTop=0;
+  $('modalFooter').replaceChildren(...actions);
+  $('closeModal').classList.toggle('hidden',lock);
+  $('overlay').classList.remove('hidden');
+  keys.clear();joy.x=joy.y=0;pointer=null;$('knob').style.transform='';$('joy').classList.remove('active');
+}
+function closeModal(force=false){
+  if(modalLock&&!force)return;
+  if(!force&&state?.phase==='ended'&&modal!=='results'){openResults();return}
+  modal=null;modalLock=false;$('overlay').classList.add('hidden');keys.clear();if(state)hud();
+}
+function bar(label,value,reverse=false){let v=clamp(value),h=reverse?100-v:v;return `<div class="barline"><span>${esc(label)}</span><b>${Math.round(v)}%</b><div class="track"><i style="width:${v}%;background:${h>=75?'#49b6a4':h>=55?'#f7cd61':'#e47d99'}"></i></div></div>`}
+function districtSelect(current=selection,id='districtSelect'){return `<select id="${id}" aria-label="Bairro">${state.ds.map((d,i)=>`<option value="${i}" ${i===current?'selected':''}>${esc(d.name)}</option>`).join('')}</select>`}
+function setSelection(id='districtSelect',fn){$(id).onchange=()=>{selection=Number($(id).value);fn?.()}}
+function mapTarget(e,c){let b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H;return{x:clamp(x,8,W-8),y:clamp(y,8,H-8)}}
+
+function openMoreHub(){
+  if(!state)return;
+  let m=municipal(),inT=inTrip();
+  openModal('Central da Prefeitura',`<div class="grid" style="margin-bottom:10px"><div class="tile"><small>Igualdade social</small><div class="bigNumber">${Math.round(m.eq)}%</div></div><div class="tile"><small>Satisfação popular</small><div class="bigNumber">${Math.round(m.sat)}%</div></div></div><div class="hub-grid"><button class="hub-btn" id="hubStats" ${inT?'disabled':''}><b>▥ Indicadores</b><small>Bairros, aluguel e finanças</small></button><button class="hub-btn" id="hubJournal" ${inT?'disabled':''}><b>✎ Diário (${state.reports.length})</b><small>Relatos, fotos e pontos ★</small></button><button class="hub-btn" id="hubEvents" ${state.phase!=='mayor'?'disabled':''}><b>⚑ Eventos (${state.events.length})</b><small>Acontecimentos urgentes</small></button><button class="hub-btn" id="hubMenu"><b>☰ Menu e Configs</b><small>Pausa, zoom e créditos</small></button></div>`,[btn('Voltar à cidade',()=>closeModal(),'primary')],false,'hub');
+  $('hubStats').onclick=()=>{selection=regionAt(state.p.x,state.p.y);openStats()};
+  $('hubJournal').onclick=openJournal;
+  $('hubEvents').onclick=openEvents;
+  $('hubMenu').onclick=openMenu;
+}
+
+function openMap(){
+  if(!state)return;
+  openModal('Mapa · pontos turísticos e GPS',`<div class="row"><label for="layer">Camada:</label><select id="layer">${[['base','Mapa-base'],['services','Serviços básicos'],['income','Renda familiar fictícia'],['mob','Mobilidade'],['home','Moradia'],['ineq','Desigualdade territorial'],['risk','Risco de gentrificação'],['culture','Cultura']].map(([k,l])=>`<option value="${k}" ${layer===k?'selected':''}>${l}</option>`).join('')}</select><button id="gpsClear">Limpar GPS</button></div><div class="legend" id="legend"></div><canvas class="mapbig" id="bigMap" width="960" height="480"></canvas><p class="muted">Toque no mapa para marcar o GPS ou escolha um ponto turístico abaixo.</p><div class="row" style="margin-bottom:8px">${landmarks.map(l=>`<button data-lm="${l.i}" style="font-size:11.5px;padding:5px 8px;min-height:30px">${state.landmarksVisited.includes(l.id)?'✓ ':'★ '}${esc(l.short)}</button>`).join('')}</div><div class="row"><span id="mapSelected">${state.gps?'Destino: '+esc(state.gps.label):'Destino não marcado'}</span><button id="mapMark" ${state.phase!=='mayor'?'disabled':''}>Registrar local no diário</button></div>`,[btn('Voltar à cidade',()=>closeModal(),'primary')],false,'map');
+  let c=$('bigMap');
+  function redraw(){
+    drawMap(c.getContext('2d'),state.ds,layer,{live:true});
+    $('legend').innerHTML=layer==='base'?'● Você (branco) · ★ Pontos turísticos (amarelo) · ● relatos (rosa) · ● eventos (laranja)':`<span><i class="swatch" style="background:#c66a49"></i>${layer==='risk'||layer==='ineq'?'Risco/privação maior':'Menor acesso ou renda'}</span><span><i class="swatch" style="background:#76b274"></i>${layer==='risk'||layer==='ineq'?'Risco/privação menor':'Maior acesso ou renda'}</span>`;
+  }
+  $('layer').onchange=()=>{layer=$('layer').value;redraw()};
+  $('gpsClear').onclick=()=>{clearGPS();$('mapSelected').textContent='Destino não marcado';redraw()};
+  c.onclick=e=>{let p=nearestRoad(mapTarget(e,c));setGPS(p,'Destino · '+state.ds[regionAt(p.x,p.y)].name);$('mapSelected').textContent=state.gps.label;redraw();save()};
+  $('modalBody').querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{let lm=landmarks[Number(b.dataset.lm)];setGPS(nearestRoad(landmarkPos(lm.i)),'★ '+lm.short);assistOn=true;assistGoal='';closeModal();toast('GPS guiando até '+lm.name+'!');});
+  $('mapMark').onclick=()=>{let p=state.gps||state.p;openMark(p)};
+  redraw();
+}
+
+function openBuild(i=regionAt(state.p.x,state.p.y)){
+  if(state.phase!=='mayor'){toast('A prefeitura será liberada após o prólogo.');return}
+  selection=i;let d=state.ds[i];
+  openModal('Investimentos públicos',`<div class="row"><label>Região:</label>${districtSelect(i)}<span class="money">${money(state.cash)}</span><span class="pill">${tiles.filter(t=>t.i===i&&t.type==='empty'&&!state.builds.some(b=>b.tile===t.id)).length} terrenos livres</span><span class="pill">Serviços: ${Math.round(basicScore(d))}%</span><span class="pill">Risco: ${Math.round(risk(d))}%</span></div><div class="notice"><b>${esc(d.name)}:</b> ${esc(defs[i][5])}</div><div class="grid">${projects.map(p=>`<article class="tile"><h3>${esc(p.name)}</h3><div class="money">${money(cost(p))}</div><small>Manutenção / ciclo: ${money(p.maint)}</small><p>${esc(p.description)} · ${Object.entries(p.impact).map(([k,v])=>`${labels[k]} +${v}`).join(' · ')}</p><button data-project="${p.id}" ${state.cash<cost(p)||(physical(p.id)&&!nearestPlot(i))||(p.id==='festival'&&state.tasks.festival)?'disabled':''}>${physical(p.id)?'Escolher terreno':'Implantar política'}</button></article>`).join('')}</div>`,[btn('Fechar',()=>closeModal())],false,'build');
+  setSelection('districtSelect',()=>openBuild(selection));
+  $('modalBody').querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{let p=project(b.dataset.project);if(physical(p.id))openPlot(p,i);else confirmInvestment(p,i,null)});
+}
+function openPlot(p,i){
+  let free=tiles.filter(t=>t.i===i&&t.type==='empty'&&!state.builds.some(b=>b.tile===t.id));
+  openModal('Local da obra · '+p.name,`<p>Selecione um terreno em <b>${esc(state.ds[i].name)}</b> para construir.</p><canvas class="mapbig" id="plotMap" width="600" height="600" style="max-height:46dvh;object-fit:contain;width:auto;max-width:100%;margin:auto"></canvas><div class="row" id="lotRow">${free.map((t,j)=>`<button data-lot="${t.id}">Terreno ${j+1}</button>`).join('')}</div>`,[btn('Voltar',()=>openBuild(i)),btn('Obra mais próxima',()=>{let t=nearestPlot(i);if(t)confirmInvestment(p,i,t.id)},'primary',!free.length)],false,'plot');
+  let c=$('plotMap'),g=c.getContext('2d'),x=i%4*D,y=Math.floor(i/4)*D;
+  g.drawImage(staticCanvas,x,y,D,D,0,0,600,600);
+  free.forEach((t,j)=>{let px=(t.x-x+80)*600/D,py=(t.y-y+80)*600/D;circle(g,px,py,24,'#f7cd61');text(g,String(j+1),px,py+6,'#102630','bold 19px system-ui','center')});
+  c.onclick=e=>{let r=c.getBoundingClientRect(),q={x:x+(e.clientX-r.left)/r.width*D,y:y+(e.clientY-r.top)/r.height*D},t=free.find(t=>q.x>=t.x&&q.x<t.x+G&&q.y>=t.y&&q.y<t.y+G);if(t)confirmInvestment(p,i,t.id)};
+  $('lotRow').querySelectorAll('button').forEach(b=>b.onclick=()=>confirmInvestment(p,i,Number(b.dataset.lot)));
+}
+function confirmInvestment(p,i,t){
+  openModal('Confirmar · '+p.name,`<p><b>${esc(state.ds[i].name)}</b> · ${money(cost(p))} de implantação e ${money(p.maint)} de manutenção por ciclo.</p><p>${esc(p.description)}.</p><p>Saldo após implantação: <b>${money(state.cash-cost(p))}</b></p><p class="muted">${t!==null?'A obra aparecerá imediatamente no mapa do bairro.':'Política pública aplicada diretamente aos moradores.'}</p>`,[btn('Voltar',()=>openBuild(i)),btn('Confirmar investimento',()=>{if(invest(p.id,i,t)){closeModal();checkChapter();checkStoryTriggers();}},'primary',state.cash<cost(p))],false,'confirm');
+}
+function openStats(){
+  if(!state)return;
+  let m=municipal(),d=state.ds[selection];
+  openModal('Observatório urbano',`<div class="grid"><div class="tile"><small>Igualdade social</small><div class="bigNumber">${Math.round(m.eq)}%</div>${bar('Desigualdade',m.ineq,true)}${bar('Satisfação',m.sat)}</div><div class="tile"><small>Serviços básicos</small><div class="bigNumber">${Math.round(m.basic)}%</div><p>Pior bairro (média): ${Math.round(m.low)}% · menor serviço: ${Math.round(m.minService)}%</p>${bar('Cultura',m.culture)}${bar('Risco médio',m.risk,true)}</div><div class="tile"><small>Economia / ciclo</small><div class="bigNumber">${money(balance())}</div><p>Receita ${money(income())}<br>Despesa ${money(expense())}<br>Saldo ${money(state.cash)}<br>População ${fmt(m.pop)} · famílias deslocadas ${fmt(m.displaced)}</p></div></div><div class="row" style="margin-top:10px"><b>Detalhes por bairro:</b>${districtSelect(selection)}</div><p class="notice">${esc(defs[selection][5])}</p><div class="grid"><div>${metrics.map(k=>bar(labels[k],d[k])).join('')}</div><div>${bar(labels.sat,d.sat)}${bar(labels.risk,risk(d),true)}${bar('Proteção habitacional',d.protect)}<p>Renda familiar: ${money(d.income)}<br>Aluguel: ${money(d.rent)} (${Math.round(d.rent/d.income*100)}% da renda)<br>Valorização: ${Math.round(d.value)} pts<br>Famílias deslocadas: ${fmt(d.displaced)}<br>Manutenção: ${money(d.maintenance)}</p></div></div><div class="tablewrap"><table><thead><tr><th>Bairro</th><th>Serviços</th><th>Moradia</th><th>Renda</th><th>Aluguel</th><th>Risco</th><th>Desloc.</th></tr></thead><tbody>${state.ds.map(d=>`<tr><td>${esc(d.name)}</td><td>${Math.round(basicScore(d))}%</td><td>${Math.round(d.home)}%</td><td>${money(d.income)}</td><td>${money(d.rent)}</td><td>${Math.round(risk(d))}%</td><td>${d.displaced}</td></tr>`).join('')}</tbody></table></div>`,[btn('Mapa temático',openMap),btn('Plano de recuperação',recovery,'orange',state.phase!=='mayor'||state.cash>50000||state.tasks.recovery),btn('Fechar',()=>closeModal(),'primary')],false,'stats');
+  setSelection('districtSelect',openStats);
+}
+
+function missionConditions(){
+  let m=municipal(),b=state.builds;
+  return[
+    [[state.reports.length>=3,'Ouvir 3 moradores ('+state.reports.length+'/3)'],[new Set(state.reports.map(r=>r.i)).size>=2,'Relatos de pelo menos 2 bairros ('+new Set(state.reports.map(r=>r.i)).size+'/2)'],[state.landmarksVisited.length>=1,'Visitar 1 ponto turístico ('+state.landmarksVisited.length+'/1)'],[state.tasks.quizzes.includes(0),'Responder desafio de desigualdade']],
+    [[state.tasks.growth,'Escolher plano de expansão urbana'],[state.tick>=3,'Acompanhar 3 ciclos de crescimento ('+Math.min(3,state.tick)+'/3)'],[state.tasks.quizzes.includes(1),'Responder desafio de urbanização']],
+    [[b.length>=5,'Implantar 5 obras ou políticas ('+b.length+'/5)'],[m.low>=60,'Serviços básicos do pior bairro ≥ 60% ('+Math.round(m.low)+'%)'],[state.tasks.quizzes.includes(2),'Responder desafio de segregação']],
+    [[b.filter(x=>['housing','rent','council','integrated'].includes(x.id)).length>=3,'Implantar 3 ações de proteção habitacional ('+b.filter(x=>['housing','rent','council','integrated'].includes(x.id)).length+'/3)'],[m.risk<35,'Risco municipal de gentrificação < 35% ('+Math.round(m.risk)+'%)'],[state.tasks.quizzes.includes(3),'Responder desafio de gentrificação']],
+    [[state.tasks.festival,'Organizar festival comunitário'],[state.photos.length>=1,'Registrar 1 fotografia virtual no Diário'],[m.culture>=72,'Cultura municipal ≥ 72% ('+Math.round(m.culture)+'%)'],[state.tasks.quizzes.includes(4),'Responder desafio de cultura']]
+  ];
+}
+const quizData=[
+  ['Duas pessoas precisam chegar à escola. Uma gasta muito mais dinheiro e tempo por falta de serviços próximos. O que isso demonstra?',['Escolhas individuais explicam tudo.','Desigualdade no acesso às oportunidades.','Toda cidade oferece as mesmas condições.'],1,'O território e a infraestrutura condicionam as oportunidades de cada morador.'],
+  ['O crescimento industrial atrai novos moradores. Qual política enfrenta melhor a urbanização?',['Planejar moradia, saneamento e transporte junto aos empregos.','Expandir sem considerar a demanda.','Fechar os serviços aos recém-chegados.'],0,'Industrialização, migrações e metropolização ampliam demandas urbanas.'],
+  ['Qual intervenção enfrenta a segregação socioespacial?',['Concentrar todos os equipamentos onde já há mais serviços.','Apenas construir torres de luxo.','Distribuir serviços e transporte priorizando áreas menos atendidas.'],2,'O acesso desigual é territorial; políticas devem alcançar regiões com menor cobertura.'],
+  ['Uma praça reformada torna o bairro mais valorizado. Como evitar expulsões?',['Proteger moradores com habitação social, participação e aluguel acessível.','Impedir qualquer melhoria.','Aumentar os aluguéis para todos.'],0,'Revitalização pode melhorar a vida, mas a permanência das famílias deve ser protegida.'],
+  ['O grafite, o rap e o slam podem contribuir com a geografia porque…',['Servem apenas de decoração.','Expressam experiências, memória, pertencimento e conflitos do território.','Substituem completamente a investigação.'],1,'A cultura é uma linguagem para interpretar e transformar o espaço vivido.']
+];
+
+function checkChapter(){
+  if(state.phase!=='mayor'||state.chapter>=5)return;
+  let list=missionConditions()[state.chapter];
+  if(list.every(x=>x[0])){
+    let ch=state.chapter;state.chapter++;state.cash+=18000;state.stats.revenue+=18000;
+    log('Capítulo concluído: '+chapters[ch][0]);
+    toast('★ Capítulo '+(ch+1)+' concluído! +'+money(18000));
+    save();hud();
+    if(!modal&&!dlg){
+      if(state.chapter===2&&!state.story.middle&&getMiddleMilestone().ready){openStoryDialogue('middle');return;}
+      let chTexts=[
+        '',
+        'Ótimo trabalho ouvindo a população e conhecendo a cidade! No Capítulo 2, novas indústrias chegam a Curitiba: abra "◆ Missões" e escolha o Plano de Expansão Urbana.',
+        'Excelente! No Capítulo 3, foco total em reduzir a segregação socioespacial: invista nos bairros mais carentes para elevar o pior bairro a pelo menos 60%.',
+        'Mandou bem! No Capítulo 4, proteja as famílias contra a gentrificação usando Habitação Popular, Aluguel Social, Conselho Comunitário ou Plano Integrado.',
+        'Reta final! No Capítulo 5, organize o Festival Comunitário, tire uma fotografia virtual no Diário e leve a Cultura municipal acima de 72%.',
+        'Todos os 5 capítulos concluídos! Continue equilibrando igualdade, serviços e cultura até o encerramento da gestão.'
+      ];
+      startDialogue([{scene:'★ CAPÍTULO '+(ch+1)+' CONCLUÍDO (+R$ 18.000)',who:'clara',name:'Clara',role:'Secretária de Planejamento',text:chTexts[state.chapter],choices:[{label:'Seguir para a próxima fase!',primary:true}]}],{onEnd:()=>checkStoryTriggers()});
+    }
+  }
+}
+
+function openQuiz(i){
+  let q=quizData[i];
+  openModal('Desafio geográfico · Cap. '+(i+1),`<p class="quote">${esc(q[0])}</p><div class="grid">${q[1].map((s,k)=>`<button data-answer="${k}">${esc(s)}</button>`).join('')}</div><div id="quizFeedback" aria-live="polite" class="notice hidden"></div>`,[],true,'quiz');
+  $('modalBody').querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+    let ok=Number(b.dataset.answer)===q[2],f=$('quizFeedback');
+    f.classList.remove('hidden');
+    f.textContent=(ok?'✓ Correto! ':'✗ Quase! Tente outra alternativa. ')+(ok?q[3]:'Pense no acesso coletivo e no território.');
+    if(ok){
+      if(!state.tasks.quizzes.includes(i)){state.tasks.quizzes.push(i);state.cash+=5000;state.stats.revenue+=5000;log('Desafio concluído: '+chapters[i][0])}
+      save();
+      $('modalBody').querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);
+      $('modalFooter').replaceChildren(btn('Continuar',()=>{closeModal(true);checkChapter();checkStoryTriggers();},'primary'));
+    }
+  });
+}
+function openGrowth(){
+  let i=regionAt(state.p.x,state.p.y);
+  openModal('Plano de expansão urbana',`<div class="row"><label>Região de chegada:</label>${districtSelect(i)}</div><p>Novas indústrias e a expansão metropolitana trazem centenas de moradores. Como você quer conduzir esse crescimento?</p><div class="grid"><div class="tile"><h3>Adensamento com infraestrutura</h3><p>${money(36000)} · +900 habitantes; já entrega transporte, moradia, saneamento e proteção habitacional.</p><button id="compactGrowth" class="primary">Planejar inclusão</button></div><div class="tile"><h3>Expansão periférica industrial</h3><p>${money(22000)} · +1.250 habitantes; gera mais empregos rápidos, mas pressiona transporte, água e moradia.</p><button id="peripheralGrowth">Expandir rápido</button></div></div>`,[btn('Voltar',openMissions)],false,'growth');
+  $('compactGrowth').onclick=()=>growthPlan(Number($('districtSelect').value),'compact');
+  $('peripheralGrowth').onclick=()=>growthPlan(Number($('districtSelect').value),'sprawl');
+}
+function openMissions(){
+  if(inTrip()){prologueIntro(state.phase==='review'?state.review.index:state.pro,state.phase==='review');return}
+  let c=state.chapter,conditions=missionConditions(),list=c<5?conditions[c]:[];
+  openModal('Campanha · missões',`<div class="progress">${chapters.map((_,i)=>`<i class="${i<c?'on':''}"></i>`).join('')}</div>${c<5?`<div class="eyebrow">Capítulo ${c+1} de 5</div><h2>${chapters[c][0]}</h2><p>${chapters[c][1]}</p>${list.map(([ok,s])=>`<div class="notice" style="border-color:${ok?'#49b6a4':'#f7cd61'}">${ok?'✓':'○'} ${esc(s)}</div>`).join('')}`:'<h2>Todos os capítulos concluídos!</h2><p>Continue elevando os indicadores até o encerramento da gestão.</p>'}<div class="grid"><div class="tile"><h3>Pontos turísticos (${state.landmarksVisited.length}/8)</h3><p>Visite lugares famosos de Curitiba marcados com ★ no mapa para ganhar cultura, relatos e bônus.</p><button id="nextLandmark">Ir ao próximo ponto turístico</button></div><div class="tile"><h3>Meta da cidade inclusiva</h3><p>Igualdade &gt;80%, satisfação &gt;75%, todos os serviços básicos &gt;70%, cultura ≥78% e orçamento positivo.</p><p>Ciclo atual: <b>#${state.tick}</b> · sem limite de ciclos (encerre quando quiser pelo Menu ou ao bater todas as metas).</p></div></div>`,[...(c<5&&!state.tasks.quizzes.includes(c)?[btn('Responder desafio',()=>openQuiz(c),'primary')]:[]),...(c===1&&!state.tasks.growth?[btn('Planejar expansão',openGrowth,'orange')]:[]),...(c===4&&!state.tasks.festival?[btn('Organizar festival',openFestival,'orange')]:[]),btn('Voltar à cidade',()=>closeModal())],false,'missions');
+  $('nextLandmark').onclick=()=>{let lm=landmarks.find(l=>!state.landmarksVisited.includes(l.id))||landmarks[0];setGPS(nearestRoad(landmarkPos(lm.i)),'★ '+lm.short);assistOn=true;assistGoal='';closeModal();toast('Indo até '+lm.name+'!');};
+}
+function openFestival(){
+  let i=regionAt(state.p.x,state.p.y);
+  openModal('Festival · a cidade tem voz',`<p>Escolha o bairro para sediar a mostra comunitária de rap, funk, slam, grafite, poesia e fotografia.</p>${districtSelect(i)}<div class="grid">${art.map(([k,s])=>`<div class="tile"><h3>${k} autoral</h3><p>${esc(s)}</p></div>`).join('')}</div><p>Investimento: <b>${money(cost(project('festival')))}</b>. Todos os bairros ganham cultura e a sede ganha um palco comunitário.</p>`,[btn('Voltar',openMissions),btn('Realizar festival',()=>{let idx=Number($('districtSelect').value);if(invest('festival',idx)){closeModal();startDialogue([{scene:'🎉 FESTIVAL COMUNITÁRIO REALIZADO',who:'dandara',name:'Dandara',role:'Cultura e Identidade',text:`A praça em ${state.ds[idx].name} lotou! Jovens e famílias ocuparam o espaço com slam, rap, grafite e fotografia. A cultura da cidade inteira ganhou força!`,choices:[{label:'Incrível! Continuar gestão',primary:true}]}],{onEnd:()=>{checkChapter();checkStoryTriggers();}});}},'primary',state.tasks.festival||state.cash<cost(project('festival')))],false,'festival');
+}
+
+function residentTalk(n){
+  let d=state.ds[n.i],k=n.need,already=state.reports.some(r=>r.id===n.id),fulfilled=state.tasks.side.includes(n.id),related=projects.find(p=>p.key===k)||project('integrated');
+  let concern=concerns[k],extra=extraDetails[k];
+  const recordReport=()=>{
+    if(!already){
+      state.reports.push({id:n.id,i:n.i,name:n.name,role:n.role,text:concern,key:k,tick:state.tick});
+      state.marks.push({...n.p,i:n.i,label:n.name+': '+labels[k],kind:'Relato'});
+      already=true;toast('✓ Relato de '+n.name+' salvo na cartografia!');save();
+    }
+  };
+  const queueSide=()=>{
+    state.tasks.pending=state.tasks.pending||[];
+    if(!state.tasks.pending.some(x=>x.id===n.id)&&!fulfilled)state.tasks.pending.push({id:n.id,i:n.i,k,baseline:d[k]});
+    save();
+  };
+  if(fulfilled){
+    startDialogue([{scene:'💬 MORADOR DE '+d.name.toUpperCase(),who:n.id,name:n.name,role:n.role,text:`Que bom ver você por aqui de novo! Depois do investimento em ${labels[k].toLowerCase()}, a rotina em ${d.name} melhorou demais. Valeu por escutar a gente!`,choices:[{label:'Fico feliz em ajudar!',primary:true}]}]);
+    return;
+  }
+  startDialogue([
+    {scene:'💬 RELATO EM '+d.name.toUpperCase(),who:n.id,name:n.name,role:n.role+' · '+labels[k]+' '+Math.round(d[k])+'%',text:`Olá! Eu moro aqui em ${d.name}. ${concern}`},
+    {scene:'💬 SOLUÇÃO PROPOSTA: '+related.name.toUpperCase(),who:n.id,name:n.name,role:n.role,text:'Como a prefeitura pode ajudar a nossa região?',choices:[
+      {label:already?'Ver detalhes do relato novamente':'Registrar relato na cartografia social (+progresso)',primary:true,action:()=>{recordReport();},follow:[
+        {scene:'✓ RELATO REGISTRADO',who:n.id,name:n.name,role:n.role,text:`Obrigado por registrar! ${extra} Se você investir em "${related.name}" aqui em ${d.name}, vai ajudar muita gente.`}
+      ]},
+      {label:`Ouvir mais sobre a realidade de ${d.name}`,follow:[
+        {scene:'🗺️ SOBRE '+d.name.toUpperCase(),who:n.id,name:n.name,role:n.role,text:`${defs[n.i][5]}\n\n${extra}`,choices:[
+          {label:`Registrar relato e abrir "+ Investir" em ${d.name}`,primary:true,action:()=>{recordReport();queueSide();closeDialogue(false);checkChapter();openBuild(n.i);return 'stop';}},
+          {label:'Registrar relato e continuar explorando',action:()=>{recordReport();queueSide();},follow:[
+            {scene:'✓ RELATO REGISTRADO',who:n.id,name:n.name,role:n.role,text:'Combinado! Vou ficar na torcida pelas melhorias aqui no bairro.'}
+          ]}
+        ]}
+      ]},
+      {label:`Encaminhar agora e investir em ${d.name} (${related.name})`,action:()=>{recordReport();queueSide();closeDialogue(false);checkChapter();openBuild(n.i);return 'stop';}}
+    ]}
+  ],{onEnd:()=>{checkChapter();checkStoryTriggers();}});
+}
+
+function openMark(p=state.p){
+  if(state.phase!=='mayor')return;
+  let i=regionAt(p.x,p.y);
+  openModal('Cartografia social · novo ponto',`<p><b>${esc(state.ds[i].name)}</b> · marque algo relevante para o território.</p><div class="row"><label for="markKind">Tipo:</label><select id="markKind"><option>Problema urbano</option><option>Lugar importante</option><option>Cultura</option><option>Memória e afeto</option></select></div><p style="margin-top:10px"><label for="markText">Legenda geográfica</label></p><textarea id="markText" maxlength="100" rows="3" style="width:100%" placeholder="Ex.: praça precisando de iluminação e rampas"></textarea>`,[btn('Cancelar',openMap),btn('Salvar ponto',()=>{let t=$('markText').value.trim();if(!t){$('markText').focus();return}state.marks.push({x:p.x,y:p.y,i,label:t,kind:$('markKind').value});save();openJournal()},'primary')],false,'mark');
+}
+function photo(){
+  if(state.photos.length>=8){toast('O diário comporta 8 fotografias.');return}
+  let p=state.p,c=document.createElement('canvas');c.width=320;c.height=200;
+  let g=c.getContext('2d'),sx=clamp(p.x-200,0,W-400),sy=clamp(p.y-125,0,H-250);
+  g.drawImage(staticCanvas,sx,sy,400,250,0,0,320,200);
+  drawPerson(g,{x:(p.x-sx)*.8,y:(p.y-sy)*.8},'#2b727b',0,'Você',true);
+  rect(g,0,176,320,24,'#142d37dd');text(g,state.ds[regionAt(p.x,p.y)].name+' · ciclo '+state.tick,8,192,'#fff','12px system-ui');
+  state.photos.push({src:c.toDataURL('image/jpeg',.75),i:regionAt(p.x,p.y),caption:'Registro virtual · '+state.ds[regionAt(p.x,p.y)].name,tick:state.tick});
+  save();checkChapter();openJournal();
+}
+function openJournal(){
+  if(!state||(state.phase!=='mayor'&&state.phase!=='ended')){toast('Diário disponível durante a gestão.');return}
+  openModal('Diário · cartografia social',`<div class="row"><span class="pill">${state.reports.length} relatos</span><span class="pill">${state.landmarksVisited.length}/8 pontos turísticos</span><span class="pill">${state.marks.length} marcações</span><span class="pill">${state.photos.length} fotos</span></div><h3>Pontos turísticos de Curitiba</h3><div class="grid">${landmarks.map(l=>`<div class="tile"><b>${state.landmarksVisited.includes(l.id)?'✓ ':'★ '}${esc(l.name)}</b><p>${esc(state.ds[l.i].name)} · ${esc(l.kind)}</p><button data-jlm="${l.i}">Marcar no GPS</button></div>`).join('')}</div><h3 style="margin-top:12px">Relatos dos moradores</h3><div class="grid">${state.reports.map(r=>`<div class="tile"><b>${esc(r.name)} · ${esc(state.ds[r.i].name)}</b><p>“${esc(r.text)}”</p></div>`).join('')||'<p class="muted">Converse com moradores marcados com "!" no mapa para coletar relatos.</p>'}</div><h3 style="margin-top:12px">Fotografias virtuais</h3><div class="grid">${state.photos.map((p,i)=>`<div class="tile"><img class="photo" src="${p.src}" alt="Foto virtual"><p>${esc(p.caption)}</p><input data-caption="${i}" maxlength="100" value="${esc(p.caption)}" aria-label="Legenda da foto" style="width:100%"></div>`).join('')||'<p class="muted">Clique em "Fotografar cenário" abaixo para registrar onde você está.</p>'}</div><h3 style="margin-top:12px">Arte e identidade</h3><div class="grid">${art.map(([k,s])=>`<div class="tile"><b>${k}</b><p>${esc(s)}</p></div>`).join('')}</div>`,[btn('Fotografar cenário',photo,'primary',state.phase!=='mayor'||state.photos.length>=8),btn('Marcar local',()=>openMark(),'',state.phase!=='mayor'),btn('Mapa',openMap),btn('Fechar',()=>closeModal())],false,'journal');
+  $('modalBody').querySelectorAll('[data-caption]').forEach(x=>x.onchange=()=>{state.photos[Number(x.dataset.caption)].caption=x.value.trim().slice(0,100);save()});
+  $('modalBody').querySelectorAll('[data-jlm]').forEach(b=>b.onclick=()=>{let lm=landmarks[Number(b.dataset.jlm)];setGPS(nearestRoad(landmarkPos(lm.i)),'★ '+lm.short);assistOn=true;assistGoal='';closeModal();toast('GPS apontando para '+lm.name);});
+}
+function openEvents(){
+  if(state.phase!=='mayor'){toast('Eventos disponíveis durante a gestão.');return}
+  openModal('Central de eventos urbanos',`<p>Acontecimentos inesperados duram 4 ciclos. Escolha como a prefeitura vai agir em cada território.</p>${state.events.map(e=>{let d=events.find(x=>x.id===e.id);return `<div class="tile" style="margin-bottom:9px"><div class="eyebrow">${esc(state.ds[e.i].name)} · ${e.end-state.tick} ciclos restantes</div><h3>${d.name}</h3><p>${d.desc}</p><p>Impacto inicial: ${labels[d.key]} ${d.delta>0?'+':''}${d.delta} pts.</p><div class="grid">${d.options.map((o,k)=>`<div><button data-evt="${e.uid}" data-opt="${k}" ${state.cash<o[1]?'disabled':''}>${o[0]} · ${money(o[1])}</button><small>${Object.entries(o[2]).map(([k,v])=>labels[k]+' +'+v).join(' · ')}${o[3]?' · proteção +'+o[3]:''}</small></div>`).join('')}</div><button style="margin-top:8px" data-egps="${e.uid}">Localizar no GPS</button></div>`}).join('')||'<div class="notice">Nenhum evento ativo no momento. Novos acontecimentos surgem à medida que os ciclos avançam.</div>'}<h3>Histórico</h3>${state.eventHistory.slice(-10).reverse().map(e=>`<p>${esc(events.find(x=>x.id===e.id).name)} · ${esc(state.ds[e.i].name)} · ${esc(e.result)}</p>`).join('')||'<p class="muted">Ainda sem eventos concluídos.</p>'}`,[btn('Fechar',()=>closeModal(),'primary')],false,'events');
+  $('modalBody').querySelectorAll('[data-evt]').forEach(b=>b.onclick=()=>resolveEvent(b.dataset.evt,Number(b.dataset.opt)));
+  $('modalBody').querySelectorAll('[data-egps]').forEach(b=>b.onclick=()=>{let e=state.events.find(e=>e.uid===b.dataset.egps);setGPS(point(e.i,2,2),events.find(x=>x.id===e.id).name);closeModal()});
+}
+
+function board(){
+  let d=tripDef(),t=tripData();
+  if(t.used||t.mode!=='walk'||dist(state.p,d.stop)>52)return;
+  if(d.startMoney-t.spent<t.fare){toast('Saldo insuficiente para a passagem.');return}
+  t.spent+=t.fare;t.used=true;t.mode='wait';t.remaining=t.waitPlan;t.start={...state.p};
+  t.busPath=[t.start,...pathSmart(t.start,d.endStop)];
+  setGPS(d.endStop,'Desembarque');
+  if(d.name==='João'&&state.phase==='prologue'){
+    startDialogue([{scene:'🚌 PONTO DE ÔNIBUS · SÍTIO CERCADO',who:'joao',name:'João',role:'Esperando a linha',text:`Paguei ${money(t.fare)} na integração. Agora é esperar na fila do ponto... a previsão é de uns ${Math.round(t.waitPlan)} minutos até o ônibus encostar.`,choices:[{label:'Aguardar o ônibus chegar',primary:true}]}],{lock:true});
+  }else{
+    toast('Aguardando ônibus · '+Math.round(t.waitPlan)+' min simulados');
+  }
+  save();
+}
+function finishTrip(){
+  let t=tripData(),d=tripDef();
+  let result={name:d.name,elapsed:Math.round(t.elapsed),walk:Math.round(t.walk),wait:Math.round(t.wait),ride:Math.round(t.ride),spent:t.spent};
+  if(state.phase==='review'){prologueArrival(state.review.index,result,true);return}
+  state.trips.push(result);
+  prologueArrival(state.pro,result,false);
+}
+function compareTrips(){
+  let a=state.trips[0],b=state.trips[1];
+  openModal('Duas realidades · mesma cidade',`<p>Dois estudantes da mesma idade, o mesmo horário de aula — mas territórios completamente diferentes.</p><div class="split">${[a,b].map((r,i)=>`<div class="tile"><h3>${r.name} · ${i===0?'Batel (07h05)':'Sítio Cercado (05h40)'}</h3><div class="bigNumber">${r.elapsed} min</div>${bar('Tempo de deslocamento',r.elapsed/Math.max(a.elapsed,b.elapsed,1)*100,true)}${bar('Cansaço ao chegar na aula',i===0?18:84,true)}<p>Andando: ${r.walk} min · Espera: ${r.wait} min · Ônibus: ${r.ride} min<br>Gasto na ida: <b>${money(r.spent)}</b></p></div>`).join('')}</div><p class="notice">Desigualdade urbana não é falta de esforço: é a distribuição desigual de transporte, escolas, saúde, moradia e lazer pelo espaço da cidade.</p><p>Agora você assume a <b>Prefeitura de Curitiba</b> com <b>${money(500000)}</b> para mudar esse cenário.</p>`,[btn('Assumir a Prefeitura',beginMayor,'primary')],true,'comparison');
+}
+function beginMayor(){
+  state.phase='mayor';state.p=point(1,2,2);clearGPS();selection=1;save();closeModal(true);
+  openStoryDialogue('start');
+}
+function interact(){
+  if(!state||modal||dlg)return;
+  if(inTrip()){
+    let d=tripDef(),t=tripData();
+    if(t.mode!=='walk'){toast(t.mode==='wait'?'Ônibus a caminho...':'Em viagem de ônibus...');return}
+    if(dist(state.p,d.dest)<52){finishTrip();return}
+    if(dist(state.p,d.stop)<52&&!t.used){board();return}
+    toast(d.name==='João'&&!t.used?'Chegue perto do marcador azul ÔNIBUS e aperte E.':'Siga a linha amarela até o marcador verde ESCOLA.');
+    return;
+  }
+  if(state.phase!=='mayor')return;
+  let e=state.events.find(e=>dist(point(e.i,2,2),state.p)<68);
+  if(e){openEvents();return}
+  let lm=landmarks.find(l=>dist(landmarkPos(l.i),state.p)<102);
+  if(lm){openLandmarkDialogue(lm);return;}
+  let n=npcs.slice().sort((a,b)=>dist(a.p,state.p)-dist(b.p,state.p))[0];
+  if(n&&dist(n.p,state.p)<54){focused=false;residentTalk(n);return}
+  let t=tiles.find(t=>dist({x:t.x+80,y:t.y+80},state.p)<115&&t.type==='culture');
+  if(t){
+    let a=art[t.i%art.length];
+    startDialogue([{scene:'🎨 ARTE DE RUA · '+state.ds[t.i].name.toUpperCase(),who:'dandara',name:a[0]+' Autoral',role:state.ds[t.i].name,text:`“${a[1]}”`,choices:[
+      {label:'Registrar este espaço cultural no Diário',primary:true,action:()=>{closeDialogue(false);openMark(state.p);return 'stop';}},
+      {label:'Continuar explorando'}
+    ]}]);
+    return;
+  }
+  toast('Chegue perto de um morador (!), ponto turístico (★), evento ou mural cultural.');
+}
+
+function toggleAssist(){
+  if(!state.gps){guideToNextObjective();return}
+  assistOn=!assistOn;assistGoal='';
+  toast(assistOn?'Piloto automático (GPS) ativado.':'Piloto automático desligado.');
+  hud();
+}
+function pathSmart(a,b){
+  let ar=nearestRoad(a),br=nearestRoad(b);
+  function ends(p){
+    let x=Math.round(p.x/G)*G,y=Math.round(p.y/G)*G;
+    if(Math.abs(p.x-x)<1)return[{x,y:Math.floor(p.y/G)*G},{x,y:Math.ceil(p.y/G)*G}];
+    return[{x:Math.floor(p.x/G)*G,y},{x:Math.ceil(p.x/G)*G,y}];
+  }
+  let paths=[];
+  if((Math.abs(ar.x-br.x)<1&&Math.abs(ar.x/G-Math.round(ar.x/G))<.001)||(Math.abs(ar.y-br.y)<1&&Math.abs(ar.y/G-Math.round(ar.y/G))<.001))paths.push([ar,br,b]);
+  for(let u of ends(ar))for(let v of ends(br))paths.push([ar,u,{x:v.x,y:u.y},v,br,b]);
+  return paths.map(path=>path.map(q=>({x:clamp(q.x,8,W-8),y:clamp(q.y,8,H-8)}))).sort((p,q)=>len(p)-len(q))[0].filter((p,i,arr)=>dist(i?arr[i-1]:a,p)>1);
+  function len(p){return p.reduce((s,x,i)=>s+dist(x,i?p[i-1]:a),0)}
+}
+function movePlayer(dx,dy,dt){
+  let n=Math.hypot(dx,dy);if(!n)return 0;
+  let p=state.p,speed=inTrip()?tripDef().name==='João'?142:165:188;
+  if(inTrip()&&state.phase==='review')speed+=Math.max(0,state.ds[regionAt(p.x,p.y)].mob-state.before[regionAt(p.x,p.y)].mob)*1.3;
+  let v=Math.min(speed*dt,14),x=p.x+dx/n*v,y=p.y+dy/n*v,ox=p.x,oy=p.y;
+  if(!collides(x,p.y))p.x=x;if(!collides(p.x,y))p.y=y;
+  return Math.hypot(p.x-ox,p.y-oy);
+}
+function updateNPC(n,dt){
+  if(n.pause>0){n.pause-=dt;return}
+  let target=n.dir===1?n.pB:n.pA,dx=target.x-n.p.x,dy=target.y-n.p.y,l=Math.hypot(dx,dy),v=n.speed*dt;
+  if(l<=v+1){n.p={...target};n.dir*=-1;n.pause=2+rng(0,3.5)}
+  else{n.p.x+=dx/l*v;n.p.y+=dy/l*v}
+}
+
+function update(dt){
+  if(!state||modal||dlg||state.phase==='ended'||state.phase==='transition')return;
+  time+=dt;
+  if(toastTimer>0&&(toastTimer-=dt)<=0)$('toast').classList.add('hidden');
+  let dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x;
+  let dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;
+  let gp=gamepad();dx+=gp.x;dy+=gp.y;
+  if(modal||dlg)return;
+  if(Math.hypot(dx,dy)>.15){assistOn=false;assistGoal=''}
+  if(state.phase==='mayor'&&Number.isInteger(focused)){
+    let n=npcs[focused];
+    if(n){
+      if(dist(state.p,n.p)<46){assistOn=false;focused=false;toast('Você chegou até '+n.name+'! Aperte E para conversar.');}
+      else if(!state.gps||dist(state.gps,n.p)>65)setGPS(nearestRoad(n.p),'Morador · '+n.name);
+    }
+  }
+  let t=inTrip()?tripData():null,d=inTrip()?tripDef():null;
+  if(t&&t.mode!=='walk'){
+    let rate=5;t.elapsed+=dt*rate;t.remaining-=dt*rate;
+    if(t.mode==='wait'){
+      t.wait+=dt*rate;
+      if(t.remaining<=0){t.mode='ride';t.remaining=t.ridePlan;toast('Ônibus chegou! Embarcando rumo ao Centro...');}
+    }else{
+      t.ride+=dt*rate;
+      let f=clamp(1-t.remaining/t.ridePlan,0,1);
+      if(d.name==='João'&&f>.35&&t.busMsg===0){t.busMsg=1;toast('João: "Passando pelo Boqueirão... trânsito pesado!"');}
+      if(d.name==='João'&&f>.72&&t.busMsg===1){t.busMsg=2;toast('João: "Quase no Centro! Já dá pra ver a Catedral."');}
+      let bp=t.busPath||[t.start,...pathSmart(t.start,d.endStop)],length=bp.slice(1).reduce((sum,q,j)=>sum+dist(bp[j],q),0),remain=length*f;
+      for(let j=1;j<bp.length;j++){
+        let a=bp[j-1],b=bp[j],l=dist(a,b);
+        if(remain<=l||j===bp.length-1){let z=l?clamp(remain/l,0,1):1;state.p={x:a.x+(b.x-a.x)*z,y:a.y+(b.y-a.y)*z};break}
+        remain-=l;
+      }
+      if(t.remaining<=0){
+        state.p={...d.endStop};t.mode='walk';setGPS(d.dest,'2º Escola no Centro');
+        if(d.name==='João'&&state.phase==='prologue'){
+          startDialogue([{scene:'🚌 DESEMBARQUE NO CENTRO',who:'joao',name:'João',role:'Passo 2 de 2',text:'Finalmente desci no Centro! Agora só falta caminhar até o marcador verde ESCOLA seguindo a linha amarela.',choices:[{label:'Ir até a escola',primary:true}]}],{lock:true});
+        }else toast('Desembarcou! Siga até a escola.');
+      }
+    }
+  }else{
+    if(assistOn&&state.gps&&Math.hypot(dx,dy)<.15){
+      let goal=state.gps.x+','+state.gps.y;
+      if(goal!==assistGoal){assistPath=pathSmart(state.p,state.gps);assistGoal=goal}
+      while(assistPath.length&&dist(state.p,assistPath[0])<7)assistPath.shift();
+      if(assistPath.length){dx=assistPath[0].x-state.p.x;dy=assistPath[0].y-state.p.y}
+      else{
+        assistOn=false;
+        if(inTrip()&&dist(state.p,d.stop)<52&&!t.used)board();
+        else if(inTrip()&&dist(state.p,d.dest)<52)finishTrip();
+        else{
+          let nearLm=landmarks.find(l=>dist(landmarkPos(l.i),state.p)<102);
+          if(nearLm&&state.phase==='mayor')toast('Você chegou em '+nearLm.name+'! Aperte E para visitar.');
+          else toast('Destino alcançado!');
+        }
+      }
+    }
+    let traveled=movePlayer(dx,dy,dt);
+    if(t){
+      let min=dt*(traveled>0?(d.name==='João'?3.7:5.2):.22);
+      t.elapsed+=min;if(traveled>0)t.walk+=min;
+      if(d.name==='João'&&!t.used&&!t.notifiedStop&&dist(state.p,d.stop)<50){
+        t.notifiedStop=true;toast('Ponto de ônibus! Aperte E para embarcar.');
+      }
+      if(dist(state.p,d.dest)<26){finishTrip();return}
+    }
+  }
+  for(let v of vehicles){
+    let signal=Math.floor(time/4)%2===0,distI=v.dir===1?G-(v.pos%G):v.pos%G;
+    if((v.horizontal===signal)||distI>26||distI<6)v.pos+=v.speed*v.dir*dt;
+    let max=v.horizontal?W:H;if(v.pos<0)v.pos=max;else if(v.pos>max)v.pos=0;
+  }
+  if(state.phase==='mayor'){
+    for(let n of npcs)updateNPC(n,dt);
+    state.played+=dt;state.acc+=dt;
+    if(state.acc>=STEP){state.acc-=STEP;tick();checkChapter()}
+    for(let p of state.tasks.pending||[]){
+      if(!state.tasks.side.includes(p.id)&&state.ds[p.i][p.k]>=p.baseline+6){
+        state.tasks.side.push(p.id);state.cash+=3500;state.stats.revenue+=3500;
+        log('Pedido atendido: '+npcs[p.id].name+' em '+state.ds[p.i].name);
+        toast('★ Pedido de '+npcs[p.id].name+' atendido! +'+money(3500));save();
+      }
+    }
+  }
+}
+
+function gamepad(){
+  let pads=navigator.getGamepads?.()||[],p=Array.from(pads).find(Boolean);
+  if(!p){gamepadPrev=[];return{x:0,y:0}}
+  let b=p.buttons.map(x=>x.pressed),pressed=i=>b[i]&&!gamepadPrev[i];
+  if(pressed(0))interact();if(pressed(2))openMap();if(pressed(3)&&state.phase==='mayor')openBuild();if(pressed(9))openMenu();
+  gamepadPrev=b;
+  return{x:(Math.abs(p.axes[0])>.18?p.axes[0]:0)+(b[15]?1:0)-(b[14]?1:0),y:(Math.abs(p.axes[1])>.18?p.axes[1]:0)+(b[13]?1:0)-(b[12]?1:0)};
+}
+
+function hud(){
+  if(!state)return;
+  let inT=inTrip(),m=municipal(),i=regionAt(state.p.x,state.p.y),d=state.ds[i],t=inT?tripData():null;
+  $('cashLabel').textContent=inT?'Carteira':'Orçamento';
+  $('cash').textContent=money(inT?tripDef().startMoney-t.spent:state.cash);
+  $('clockLabel').textContent=inT?'Trajeto':'Ciclo';
+  $('clock').textContent=inT?Math.round(t.elapsed)+' min':'#'+state.tick+' ('+Math.max(1,Math.ceil(STEP-state.acc))+'s)';
+  $('eq').textContent=Math.round(m.eq)+'%';
+  $('sat').textContent=Math.round(m.sat)+'%';
+  $('districtName').textContent=d.name;
+  let obj=getNextObjective();
+  $('stageStep').textContent=obj.text;
+  $('guideBtn').classList.toggle('hidden',!obj.action);
+  updateStageTracker();
+  $('buildBtn').classList.toggle('hidden',inT);
+  $('missionBtn').textContent=inT?'◆ Ajuda':'◆ Missões';
+  $('eventBtn').textContent='⚑ Eventos'+(state.events.length?' ('+state.events.length+')':'');
+  $('moreBtn').textContent=state.events.length?'⊞ Mais ('+state.events.length+')':'⊞ Mais';
+  $('moreBtn').classList.toggle('orange',state.events.length>0);
+  $('buildBtn').disabled=state.phase!=='mayor';
+  $('eventBtn').disabled=state.phase!=='mayor';
+  $('journalBtn').disabled=inT;$('statsBtn').disabled=inT;
+  let nearEvt=!inT?state.events.find(e=>dist(point(e.i,2,2),state.p)<68):null;
+  let nearLm=!inT?landmarks.find(l=>dist(landmarkPos(l.i),state.p)<102):null;
+  let near=!inT?npcs.slice().sort((a,b)=>dist(a.p,state.p)-dist(b.p,state.p)).find(n=>dist(n.p,state.p)<54):null;
+  let actionable=false,hint='';
+  if(inT){
+    if(t.mode!=='walk')hint='Ônibus: '+Math.ceil(t.remaining)+' min restantes';
+    else if(dist(state.p,tripDef().stop)<52&&!t.used){hint='[E] Embarcar no ônibus ('+money(t.fare)+')';actionable=true;}
+    else if(dist(state.p,tripDef().dest)<52){hint='[E] Entrar na escola';actionable=true;}
+  }else if(nearEvt){hint='[E] Resolver evento: '+events.find(x=>x.id===nearEvt.id).name;actionable=true;}
+  else if(nearLm){hint='[E] Visitar '+nearLm.name;actionable=true;}
+  else if(near){hint='[E] Falar com '+near.name;actionable=true;}
+  $('hint').textContent=hint;
+  $('hint').classList.toggle('hidden',!hint);
+  $('hint').classList.toggle('actionable',actionable);
+  $('touchE').classList.toggle('ready',actionable);
+  let conditions=state.chapter<5?missionConditions()[state.chapter]:[];
+  $('side').innerHTML=inT?`<section><span class="badge">PRÓLOGO · ${state.phase==='review'?'REVISITA':state.pro+1+'/2'}</span><h3 style="margin-top:8px">${tripDef().name} · ${tripDef().clockStart}</h3><p>${tripDef().description}</p><p>Andando: <b>${Math.round(t.walk)} min</b><br>Espera: <b>${Math.round(t.wait)} min</b><br>Ônibus: <b>${Math.round(t.ride)} min</b><br>Gastos: <b>${money(t.spent)}</b></p></section>`:`<section><span class="badge">PREFEITURA · CAP. ${Math.min(5,state.chapter+1)}/5</span><div class="progress">${chapters.map((_,j)=>`<i class="${j<state.chapter?'on':''}"></i>`).join('')}</div><h3>${state.chapter<5?chapters[state.chapter][0]:'A cidade que queremos'}</h3>${conditions.map(([ok,s])=>`<p style="margin:4px 0;color:${ok?'#8bf0db':'#f7f3e9'}">${ok?'✓':'○'} ${esc(s)}</p>`).join('')}<p class="muted">Próximo ciclo em ${Math.ceil(STEP-state.acc)}s</p></section><section><div class="eyebrow">Município</div>${bar('Igualdade social',m.eq)}${bar('Satisfação',m.sat)}${bar('Pior serviço básico',m.minService)}${bar('Cultura',m.culture)}<small>Saldo/ciclo: ${money(balance())}<br>Prioridade: <b>${esc(state.ds.slice().sort((a,b)=>basicScore(a)-basicScore(b))[0].name)}</b><br>Pontos turísticos: <b>${state.landmarksVisited.length}/8</b></small></section><section><div class="eyebrow">Bairro atual</div><h3>${esc(d.name)}</h3>${bar('Serviços básicos',basicScore(d))}${bar('Risco de gentrificação',risk(d),true)}<small>Ponto turístico: <b>${esc(landmarks[i].name)}</b></small></section>`;
+  $('side').insertAdjacentHTML('beforeend',`<button id="sideGuide" class="yellow" style="width:100%;margin-bottom:7px">⌖ Guiar para próximo passo</button><button id="sideAssist" style="width:100%">${assistOn?'■ Parar piloto automático':'▷ Seguir GPS (G)'}</button><p class="keyboard" style="margin-top:8px">WASD/setas · E interagir · M mapa · G GPS · Esc menu</p>${state.phase==='mayor'&&state.loss>0?'<p class="notice">Crise em andamento: abra Indicadores e use o plano de recuperação.</p>':''}`);
+  $('sideGuide').onclick=()=>guideToNextObjective();
+  $('sideAssist').onclick=toggleAssist;
+  $('assistBtn').textContent=assistOn?'■ GPS':'▷ GPS';
+  $('assistBtn').disabled=!state.gps&&!assistOn;
+}
+
+function save(){if(state)putStore(SAVE,state)}
+function startGame(resume=false){
+  let saved=getStore(SAVE,null);
+  if(resume&&saved&&saved.v===5)state=saved;
+  else{state=makeState(difficulty);tripInit(0)}
+  $('start').classList.add('hidden');$('app').classList.remove('hidden');
+  closeModal(true);closeDialogue(false);makeWorld();assistOn=false;assistGoal='';focused=false;
+  selection=regionAt(state.p.x,state.p.y);resize();hud();save();
+  if(state.phase==='prologue'||state.phase==='review')prologueIntro(state.phase==='review'?state.review.index:state.pro,state.phase==='review');
+  else if(state.phase==='transition')compareTrips();
+  else if(state.phase==='ended')openResults();
+  else if(state.phase==='mayor'&&!state.story.start)openStoryDialogue('start');
+}
+function showStart(){
+  save();state=null;closeModal(true);closeDialogue(false);
+  $('app').classList.add('hidden');$('start').classList.remove('hidden');
+  $('resumeBtn').disabled=!getStore(SAVE,null);
+}
+function openMenu(){
+  if(!state)return;
+  openModal('Menu · partida pausada',`<p>O progresso é salvo automaticamente neste navegador.</p><p class="muted">Autores: ${CREDITS_LINE}</p>`,[btn('Continuar',()=>closeModal(),'primary'),btn('Salvar e ir ao início',showStart),btn('Configurações',openSettings),btn('Créditos e controles',openCredits),...(state.phase==='mayor'?[btn('Encerrar gestão',()=>finish(),'orange')]:[])],false,'menu');
+}
+function openSettings(){
+  openModal('Configurações',`<div class="grid"><div class="tile"><h3>Qualidade gráfica</h3><select id="quality"><option value="auto" ${settings.quality==='auto'?'selected':''}>Automática (1,5×)</option><option value="low" ${settings.quality==='low'?'selected':''}>Leve (1×)</option></select></div><div class="tile"><h3>Zoom do mundo</h3><select id="zoom">${[.8,1,1.2].map(v=>`<option value="${v}" ${settings.zoom===v?'selected':''}>${v*100}%</option>`).join('')}</select></div><div class="tile"><h3>Joystick na tela</h3><select id="touchMode">${[['auto','Automático'],['on','Sempre visível'],['off','Oculto']].map(([v,l])=>`<option value="${v}" ${settings.touch===v?'selected':''}>${l}</option>`).join('')}</select></div></div>`,[btn('Aplicar',()=>{settings.quality=$('quality').value;settings.zoom=Number($('zoom').value);settings.touch=$('touchMode').value;putStore(SET,settings);applySettings();resize();state?openMenu():closeModal()},'primary'),btn('Cancelar',()=>state?openMenu():closeModal())],false,'settings');
+}
+function applySettings(){let t=document.querySelector('.touch');t.style.display=settings.touch==='auto'?'':settings.touch==='on'?'flex':'none';}
+function openCredits(){
+  openModal('Créditos e controles',`<p class="quote">Transformar a cidade é transformar vidas.</p><div class="notice" style="border-color:var(--teal)"><b>Equipe desenvolvedora (1ª série do Ensino Médio):</b><br>Álvaro Balles N3<br>Arthur Hertzel N6<br>Gustavo Schlepa N14<br>Sofia Ayumi N30</div><p>Projeto escolar: <b>A cidade que temos, a cidade que queremos</b> · Geografia. Explora urbanização brasileira, desigualdades urbanas, segregação socioespacial, gentrificação, pontos turísticos de Curitiba e culturas urbanas.</p><div class="grid"><div class="tile"><b>Computador</b><p>WASD / setas: andar · E: interagir · Espaço/Enter: avançar diálogos · 1/2/3: escolhas · M: mapa · G: piloto automático · Esc: menu.</p></div><div class="tile"><b>Celular</b><p>Joystick virtual, botão E, toque duplo no mapa para marcar GPS e toque direto nos diálogos.</p></div><div class="tile"><b>Controle (opcional)</b><p>Analógico/direcional: mover · A: interagir · X: mapa · Y: investir · Start: menu.</p></div></div><p class="muted">Dados, mapa esquemático e personagens fictícios criados para fins educativos.</p>`,[btn('Voltar',()=>state?openMenu():closeModal(),'primary')],false,'credits');
+}
+
+function finish(forced){
+  if(state.ended)return;
+  let m=municipal(),kind=forced==='crisis'||state.cash<0||m.minService<30?'crisis':winPossible()?'inclusive':m.eq<80||m.minService<=70?'unequal':'partial';
+  state.ended=true;state.phase='ended';
+  state.result={kind,m:municipal(),balance:balance(),cash:state.cash};
+  clearGPS();assistOn=false;save();closeModal(true);closeDialogue(false);
+  openStoryDialogue('end');
+}
+const endings={
+  inclusive:['Uma cidade para todos','Os serviços se aproximaram das pessoas, a cultura permaneceu viva e a economia sustentou a inclusão.'],
+  unequal:['Uma cidade que cresceu, mas ainda separa','A cidade avançou economicamente, mas nem todos os territórios receberam as mesmas oportunidades. Crescimento não significa desenvolvimento justo.'],
+  crisis:['Cidade em crise','A gestão não conseguiu manter os serviços essenciais ou as contas públicas. Planejamento, diálogo e equilíbrio financeiro fazem parte da inclusão.'],
+  partial:['Transformações em andamento','Houve avanços importantes, mas algumas metas ainda não foram alcançadas. Uma cidade inclusiva exige políticas contínuas.']
+};
+function wrap(c,s,x,y,max,lineH,n=3){
+  let words=String(s).split(/\s+/),line='',count=0;
+  for(let word of words){
+    let q=line?line+' '+word:word;
+    if(c.measureText(q).width>max&&line){
+      c.fillText(line,x,y);y+=lineH;count++;line=word;
+      if(count>=n-1){
+        let rest=[line,...words.slice(words.indexOf(word)+1)].join(' ');
+        while(c.measureText(rest+'…').width>max&&rest.length>1)rest=rest.slice(0,-1);
+        c.fillText(rest+'…',x,y);return y+lineH;
+      }
+    }else line=q;
+  }
+  if(line)c.fillText(line,x,y);return y+lineH;
+}
+function panel(c){
+  let g=c.getContext('2d');c.width=1320;c.height=1050;
+  rect(g,0,0,1320,1050,'#102630');rect(g,0,0,1320,14,'#49b6a4');
+  text(g,'MOSTRA ARTÍSTICO-GEOGRÁFICA · 1ª SÉRIE DO ENSINO MÉDIO',40,45,'#f7cd61','bold 16px system-ui');
+  text(g,'CURITIBA: Uma cidade para todos',40,95,'#fff','bold 43px system-ui');
+  text(g,'Transformar a cidade é transformar vidas',40,128,'#75c8b7','22px system-ui');
+  let m=state.result.m,b=state.beforeM;
+  for(let [i,ds] of [state.before,state.ds].entries()){
+    let x=40+i*640;rect(g,x,160,600,340,'#183944');
+    text(g,i?'A CIDADE QUE QUEREMOS':'A CIDADE QUE TEMOS',x+14,190,i?'#49b6a4':'#fa8b49','bold 19px system-ui');
+    let map=document.createElement('canvas');map.width=570;map.height=285;
+    drawMap(map.getContext('2d'),ds,'services');
+    if(i){let mg=map.getContext('2d');for(let m of state.marks){circle(mg,m.x/W*570,m.y/H*285,4,'#ad3267');circle(mg,m.x/W*570,m.y/H*285,1.5,'#f7e5ed')}}
+    g.drawImage(map,x+15,202,570,285);
+  }
+  text(g,'Acesso aos serviços · vermelho: menor · verde: maior · rosa: cartografia social · dados fictícios',40,524,'#bdcece','15px system-ui');
+  let arr=[['Igualdade',b.eq,m.eq],['Desigualdade',b.ineq,m.ineq],['Satisfação',b.sat,m.sat],['Cultura',b.culture,m.culture],['Menor serviço',b.minService,m.minService]];
+  for(let i=0;i<arr.length;i++){
+    let [n,a,z]=arr[i],x=40+i*250;rect(g,x,547,235,100,'#1d414a');
+    text(g,n,x+12,573,'#c1d5d0','bold 16px system-ui');text(g,Math.round(a)+'% → '+Math.round(z)+'%',x+12,608,'#f7cd61','bold 24px system-ui');
+    rect(g,x+12,621,210,7,'#102630');rect(g,x+12,621,210*clamp(z)/100,7,'#49b6a4');
+  }
+  text(g,'CARTOGRAFIA SOCIAL · VOZES E MEMÓRIA',40,686,'#f7cd61','bold 20px system-ui');
+  let y=719;g.font='17px system-ui';g.fillStyle='#f5efe1';g.textAlign='left';
+  for(let r of state.reports.slice(0,3))y=wrap(g,r.name+' ('+state.ds[r.i].name+'): “'+r.text+'”',40,y,760,22,2)+8;
+  if(!state.reports.length)y=wrap(g,'Nenhum relato coletado nesta partida.',40,y,760,22);
+  let right=850;rect(g,right,676,430,185,'#24464f');
+  text(g,'ARTE AUTORAL · SLAM',right+15,705,'#e47d99','bold 16px system-ui');
+  g.font='20px system-ui';g.fillStyle='#fff';g.textAlign='left';wrap(g,art[1][1],right+15,737,400,27,4);
+  text(g,'Famílias deslocadas: '+m.displaced+' · pontos turísticos: '+state.landmarksVisited.length+'/8 · saldo: '+money(state.cash),40,895,'#e4c56b','bold 18px system-ui');
+  text(g,'Relatos: '+state.reports.length+' · obras: '+state.builds.length+' · '+endings[state.result.kind][0],40,926,'#d5e6e0','16px system-ui');
+  rect(g,40,948,1240,2,'#49b6a4');
+  g.font='bold 19px system-ui';g.fillStyle='#fff';g.textAlign='left';
+  wrap(g,'Uma cidade não é desenvolvida apenas quando cresce economicamente, mas quando todos têm a oportunidade de viver nela com dignidade.',40,978,1240,24,2);
+  text(g,'Créditos: '+CREDITS_LINE,40,1028,'#75c8b7','bold 14px system-ui');
+}
+function downloadPanel(){
+  let c=$('resultPanel');if(!c){c=document.createElement('canvas');panel(c)}
+  c.toBlob(blob=>{
+    if(!blob){toast('Não foi possível gerar a imagem.');return}
+    let url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='curitiba-painel-artistico-geografico.png';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  },'image/png');
+}
+function openResults(){
+  let r=state.result;if(!r)return;
+  let [title,desc]=endings[r.kind],m=r.m;
+  openModal(title,`<p class="quote">${esc(desc)}</p><div class="grid"><div class="tile"><small>Igualdade alcançada</small><div class="bigNumber">${Math.round(m.eq)}%</div><p>Início da gestão: ${Math.round(state.beforeM.eq)}%</p></div><div class="tile"><small>Gestão</small><div class="bigNumber">${state.tick} ciclos</div><p>${money(r.cash)} · saldo/ciclo ${money(r.balance)}</p></div></div><div class="grid" style="margin:10px 0">${[['Igualdade',m.eq,80],['Satisfação',m.sat,75],['Menor serviço básico',m.minService,70],['Cultura',m.culture,78]].map(([n,v,t])=>`<div class="tile">${bar(n,v)}<small>Meta: ${t}%${v>=t?' · alcançada ✓':''}</small></div>`).join('')}</div><p>Desigualdade ${Math.round(m.ineq)}% · famílias deslocadas ${m.displaced} · pontos turísticos visitados ${state.landmarksVisited.length}/8 · capítulos ${state.chapter}/5.</p><h3>Revisite o prólogo na nova Curitiba</h3><div class="grid">${state.trips.map((t,i)=>{let q=state.review?.previous?.[i];return `<div class="tile"><b>${t.name}</b><p>Antes: ${t.elapsed} min · ${money(t.spent)}<br>${q?'Depois: '+q.elapsed+' min · '+money(q.spent):'Refaça o trajeto para sentir a mudança'}</p><button data-review="${i}">Revisitar trajeto</button></div>`}).join('')}</div><h3 style="margin-top:12px">Painel artístico-geográfico</h3><canvas class="resultcanvas" id="resultPanel" width="1320" height="1050"></canvas><p class="muted">Créditos: ${CREDITS_LINE}</p>`,[btn('Salvar painel PNG',downloadPanel,'primary'),btn('Abrir Diário',openJournal),btn('Voltar ao início',showStart)],true,'results');
+  panel($('resultPanel'));
+  $('modalBody').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{let idx=Number(b.dataset.review);tripInit(idx,true);closeModal(true);prologueIntro(idx,true)});
+}
+
+$('diffButtons').querySelectorAll('button').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;$('diffButtons').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});
+$('newBtn').onclick=()=>{
+  if(getStore(SAVE,null)){
+    openModal('Nova partida','<p>Iniciar do zero substitui o salvamento atual deste navegador.</p>',[btn('Cancelar',()=>closeModal()),btn('Iniciar do zero',()=>startGame(false),'primary')],false,'new');
+  }else startGame(false);
+};
+$('resumeBtn').onclick=()=>startGame(true);
+$('resumeBtn').disabled=!getStore(SAVE,null);
+$('creditsBtn').onclick=openCredits;
+$('settingsStart').onclick=openSettings;
+$('menuBtn').onclick=openMenu;
+$('guideBtn').onclick=()=>guideToNextObjective();
+$('stageChip').onclick=()=>{
+  let det=$('stageDetails'),hidden=det.classList.toggle('hidden');
+  $('stageChip').setAttribute('aria-expanded',String(!hidden));
+};
+$('hint').onclick=()=>{if($('hint').classList.contains('actionable'))interact()};
+$('dlgNext').onclick=()=>advanceDialogue();
+$('dlgLater').onclick=()=>{if(dlg?.onLater)dlg.onLater();else closeDialogue(false);};
+$('closeModal').onclick=()=>{if(state?.phase==='ended'&&modal!=='results'){openResults();return}closeModal()};
+$('mapBtn').onclick=openMap;
+$('assistBtn').onclick=toggleAssist;
+$('moreBtn').onclick=openMoreHub;
+$('miniBtn').onclick=openMap;
+$('miniBtn').onkeydown=e=>{if(e.key==='Enter')openMap()};
+$('buildBtn').onclick=()=>openBuild();
+$('statsBtn').onclick=()=>{selection=regionAt(state.p.x,state.p.y);openStats()};
+$('journalBtn').onclick=openJournal;
+$('eventBtn').onclick=openEvents;
+$('missionBtn').onclick=openMissions;
+$('interactBtn').onclick=interact;
+$('touchE').onclick=interact;
+
+window.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&e.key!=='Escape')return;
+  let k=e.key.toLowerCase();
+  if(dlg){
+    if([' ','enter','e'].includes(k)){e.preventDefault();advanceDialogue();return;}
+    if(['1','2','3'].includes(k)){
+      let btns=$('dlgChoices').querySelectorAll('button'),idx=Number(k)-1;
+      if(btns[idx]){e.preventDefault();btns[idx].click();}
+      return;
+    }
+    if(k==='escape'&&!dlg.lock){
+      if(dlg.onLater)dlg.onLater();else closeDialogue(false);
+      return;
+    }
+    return;
+  }
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)&&state&&!modal)e.preventDefault();
+  if(e.repeat&&['e','m','escape','g'].includes(k))return;
+  if(k==='escape'){
+    if(modal){if(!modalLock){if(state?.phase==='ended')openResults();else closeModal()}}
+    else if(state)openMenu();
+    return;
+  }
+  if(!state||modal)return;
+  if(k==='e')interact();else if(k==='m')openMap();else if(k==='g')toggleAssist();else keys.add(k);
+});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur',()=>{keys.clear();joy.x=joy.y=0;save()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();keys.clear()}});
+window.addEventListener('pagehide',save);
+window.addEventListener('resize',resize);
+new ResizeObserver(resize).observe($('stage'));
+
+let joyEl=$('joy');
+function joyMove(e){
+  let r=joyEl.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y),max=r.width*.34;
+  joy.x=x/Math.max(max,l);joy.y=y/Math.max(max,l);
+  $('knob').style.transform=`translate(${joy.x*max}px,${joy.y*max}px)`;
+}
+joyEl.addEventListener('pointerdown',e=>{pointer=e.pointerId;joyEl.classList.add('active');joyEl.setPointerCapture(pointer);joyMove(e)});
+joyEl.addEventListener('pointermove',e=>{if(pointer===e.pointerId)joyMove(e)});
+function stopJoy(e){if(pointer===e.pointerId){pointer=null;joy.x=joy.y=0;$('knob').style.transform='';joyEl.classList.remove('active')}}
+joyEl.addEventListener('pointerup',stopJoy);joyEl.addEventListener('pointercancel',stopJoy);joyEl.addEventListener('lostpointercapture',stopJoy);
+
+let lastTap={t:0,x:0,y:0};
+canvas.addEventListener('click',e=>{
+  if(!state||modal||dlg||(inTrip()&&tripData().mode!=='walk'))return;
+  $('stageDetails').classList.add('hidden');
+  let r=canvas.getBoundingClientRect(),p={x:camera.x+(e.clientX-r.left)/view.scale,y:camera.y+(e.clientY-r.top)/view.scale};
+  if(state.phase==='mayor'){
+    let ev=state.events.find(ev=>dist(point(ev.i,2,2),p)<42);
+    if(ev&&dist(point(ev.i,2,2),state.p)<80){openEvents();return;}
+    let lm=landmarks.find(l=>dist(landmarkPos(l.i),p)<54);
+    if(lm&&dist(landmarkPos(lm.i),state.p)<115){openLandmarkDialogue(lm);return;}
+    let n=npcs.find(n=>dist(n.p,p)<26);
+    if(n&&dist(n.p,state.p)<70){residentTalk(n);return;}
+  }
+  let now=performance.now();
+  let isDouble=(now-lastTap.t)<360&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<44;
+  if(!isDouble){lastTap={t:now,x:e.clientX,y:e.clientY};return;}
+  lastTap={t:0,x:0,y:0};
+  if(state.phase==='mayor'){
+    let ev=state.events.find(ev=>dist(point(ev.i,2,2),p)<42);
+    if(ev){setGPS(point(ev.i,2,2),events.find(x=>x.id===ev.id).name);toast('GPS marcado no evento!');hud();return;}
+    let lm=landmarks.find(l=>dist(landmarkPos(l.i),p)<54);
+    if(lm){setGPS(nearestRoad(landmarkPos(lm.i)),'★ '+lm.short);toast('GPS marcado em '+lm.name);hud();return;}
+    let n=npcs.find(n=>dist(n.p,p)<26);
+    if(n){focused=n.id;setGPS(nearestRoad(n.p),'Morador · '+n.name);toast('GPS marcado em '+n.name);hud();return;}
+  }
+  let q=nearestRoad(p);setGPS(q,'Destino');assistGoal='';toast('GPS marcado! Toque em ▷ GPS ou aperte G para seguir.');hud();
+});
+
+function frame(ts){
+  let dt=Math.min(.055,Math.max(0,(ts-last)/1000||0));last=ts;
+  if(state&&!document.hidden){
+    if(!modal&&!dlg)update(dt);
+    else{
+      let pad=Array.from(navigator.getGamepads?.()||[]).find(Boolean);
+      if(pad){
+        let b=pad.buttons.map(x=>x.pressed);
+        if(dlg&&(b[0]&&!gamepadPrev[0]))advanceDialogue();
+        else if(modal&&((b[9]&&!gamepadPrev[9])||(b[1]&&!gamepadPrev[1]))&&!modalLock)closeModal();
+        gamepadPrev=b;
+      }
+    }
+    if((!modal&&!dlg)||ts-lastRender>250){render();lastRender=ts}
+    if(ts-lastUI>320){hud();lastUI=ts}
+    if(ts-lastMini>450&&$('miniBtn').offsetParent!==null){drawMap($('mini').getContext('2d'),state.ds,'base',{live:true});lastMini=ts}
+    if(ts-lastSave>5000){save();lastSave=ts}
+  }
+  requestAnimationFrame(frame);
+}
+coverArt();applySettings();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
